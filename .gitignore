@@ -1,0 +1,10 @@
+# Python & Environment
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+env/
+.env
+.pytest_cache/
+.DS_Store
+chroma_db/

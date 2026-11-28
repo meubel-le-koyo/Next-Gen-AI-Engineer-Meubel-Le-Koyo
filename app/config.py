@@ -1,0 +1,40 @@
+from pydantic_settings import BaseSettings
+from pydantic import Field
+from functools import lru_cache
+import os
+
+class Settings(BaseSettings):
+    host: str = "0.0.0.0"
+    port: int = 8000
+    environment: str = "development"
+    log_level: str = "info"
+
+    # Internal auth (optional shared secret between Express and FastAPI)
+    internal_api_key: str = Field(default="", env="INTERNAL_API_KEY")
+
+    # Gemini LLM
+    gemini_api_key: str = Field(default="", env="GEMINI_API_KEY")
+    gemini_model: str = "gemini-1.5-flash"
+    gemini_fallback_model: str = "gemini-1.5-pro"
+
+    # ChromaDB & RAG
+    chroma_persist_dir: str = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "chroma_db")
+    collection_name: str = "meubel_faq_kb"
+    embedding_model: str = "models/embedding-001"
+    similarity_top_k: int = 3
+    similarity_threshold: float = 0.35
+
+    # Business Contacts
+    owner_whatsapp_number: str = "6281234567890"
+    owner_name: str = "Pak Nanang Suryadi (Pak Lik)"
+    umkm_name: str = "Meubel Le' Koyo"
+    umkm_location: str = "Jambi"
+
+    class Config:
+        env_file = ".env"
+        extra = "ignore"
+
+@lru_cache()
+def get_settings() -> Settings:
+    # ponytail: cache settings instance across requests
+    return Settings()
