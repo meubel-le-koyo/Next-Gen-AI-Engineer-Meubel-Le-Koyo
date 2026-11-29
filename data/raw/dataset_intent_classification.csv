@@ -159,3 +159,13 @@ INT-157,Setoran tabungan bisa via transfer rekening bank atau harus datang ke to
 INT-158,Apakah sistem tabungan ini akadnya amanah dan syariah tanpa riba?,sistem_tabung,test
 INT-159,Ukuran lemari 4 pintu berapa panjang dan tingginya?,tanya_produk,test
 INT-160,Kualitas kayu jati yang dipakai grade apa ya mas?,tanya_produk,test
+SYN-001,Apakah toko punya meja pelayanan untuk usaha kecil?,tanya_produk,train
+SYN-002,Kursi santai untuk teras tersedia untuk pembelian sekarang?,tanya_produk,train
+SYN-003,Tolong buatkan rak pajangan memakai kayu jati pilihan untuk galeri saya.,custom_order,train
+SYN-004,Pesanan bufet dengan material grade unggulan bisa dikerjakan?,custom_order,train
+SYN-005,Pembuatan pintu ukiran sesuai rancangan pelanggan butuh berapa hari?,custom_order,train
+SYN-006,Kapan proyek lemari built-in yang dipesan selesai dikerjakan?,custom_order,train
+SYN-007,Apakah tempat ini menerima pengajuan kredit dengan agunan sertifikat?,out_of_scope,train
+SYN-008,Toko ini menyediakan layanan pencairan uang dengan jaminan aset?,out_of_scope,train
+SYN-009,Saya mau mengambil satu bangku dari paket yang sedang dijual.,tanya_produk,train
+SYN-010,Apakah satu unit rak bisa dibeli tanpa mengambil seluruh set?,tanya_produk,train
