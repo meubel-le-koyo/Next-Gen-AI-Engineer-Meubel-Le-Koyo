@@ -9,3 +9,5 @@ env/
 .DS_Store
 chroma_db/
 graphify-out/
+models/
+*.pkl
