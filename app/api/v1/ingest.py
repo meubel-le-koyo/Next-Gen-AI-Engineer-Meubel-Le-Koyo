@@ -1,5 +1,6 @@
 import os
 from datetime import datetime
+from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, status
 from app.schemas.ingest import IngestRequest, IngestResponse
 from app.api.deps import verify_internal_auth
@@ -17,19 +18,21 @@ def ingest_endpoint(
     req: IngestRequest,
     _auth: bool = Depends(verify_internal_auth)
 ):
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-    target_path = os.path.join(base_dir, "data", "raw", req.source_file)
+    base_dir = Path(__file__).resolve().parents[3]
+    raw_dir = (base_dir / "data" / "raw").resolve()
+    requested_path = Path(req.source_file)
+    target_path = (raw_dir / requested_path).resolve()
 
-    # Fallback to root directory if not found in data/raw/
-    if not os.path.exists(target_path):
-        root_path = os.path.join(os.path.dirname(base_dir), req.source_file)
-        if os.path.exists(root_path):
-            target_path = root_path
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"File sumber '{req.source_file}' tidak ditemukan di data/raw/ maupun direktori proyek."
-            )
+    if requested_path.is_absolute() or raw_dir not in target_path.parents:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="source_file harus berada di direktori data/raw/."
+        )
+    if not target_path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"File sumber '{req.source_file}' tidak ditemukan."
+        )
 
     try:
         count = vector_store.ingest_faq_csv(
@@ -37,13 +40,12 @@ def ingest_endpoint(
             force_reindex=req.force_reindex
         )
         return IngestResponse(
-            status="success",
-            collection_name=vector_store.collection_name,
-            total_documents_indexed=count,
+            success=True,
+            kb_documents_count=count,
             timestamp=datetime.utcnow().isoformat() + "Z"
         )
-    except Exception as e:
+    except Exception:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Gagal melakukan ingestion knowledge base: {str(e)}"
+            detail="Gagal melakukan ingestion knowledge base."
         )

@@ -51,7 +51,8 @@ class TestIntentClassifierTraining:
     """Test training pipeline."""
 
     @pytest.fixture(scope="module")
-    def dataset(self):
+    @classmethod
+    def dataset(cls):
         """Load dataset once for all tests."""
         df = pd.read_csv(Path(__file__).parent.parent / "data" / "raw" / "dataset_intent_classification.csv")
         return df

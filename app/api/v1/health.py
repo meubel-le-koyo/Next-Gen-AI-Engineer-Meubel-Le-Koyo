@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from fastapi import APIRouter
 from app.config import get_settings
 from app.services.vector_store import vector_store
@@ -20,8 +21,9 @@ def health_check():
     return {
         "status": "ok",
         "service": "meubel-lekoyo-ai-service",
-        "primary_model": settings.gemini_model,
-        "fallback_model": settings.gemini_fallback_model,
+        "version": "1.0.0",
         "vector_db": vdb_status,
-        "kb_documents_count": kb_count
+        "kb_documents_count": kb_count,
+        "llm_provider": "gemini",
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     }

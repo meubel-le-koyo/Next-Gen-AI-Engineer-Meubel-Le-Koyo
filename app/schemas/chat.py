@@ -1,13 +1,13 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Literal, Optional, List
 
 class Message(BaseModel):
-    role: str = Field(description="Role pengirim pesan: 'user' atau 'assistant'")
-    content: str = Field(description="Isi pesan teks")
+    role: Literal["user", "assistant"] = Field(description="Role pengirim pesan")
+    content: str = Field(..., min_length=1, max_length=500, description="Isi pesan teks")
 
 class ChatRequest(BaseModel):
-    message: str = Field(..., min_length=1, max_length=1000, description="Pertanyaan atau pesan dari calon pembeli")
-    history: List[Message] = Field(default=[], description="Riwayat obrolan sebelumnya untuk konteks multi-turn")
+    message: str = Field(..., min_length=1, max_length=500, description="Pertanyaan atau pesan dari calon pembeli")
+    history: List[Message] = Field(default_factory=list, max_length=10, description="Riwayat obrolan sebelumnya untuk konteks multi-turn")
     session_id: Optional[str] = Field(default=None, description="Identifier sesi percakapan opsional")
 
 class SourceDocument(BaseModel):

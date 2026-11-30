@@ -7,7 +7,6 @@ class IngestRequest(BaseModel):
     force_reindex: bool = Field(default=False, description="Jika true, reset collection lama dan index ulang seluruh dokumen")
 
 class IngestResponse(BaseModel):
-    status: str = Field(description="Status proses ingestion ('success' atau 'error')")
-    collection_name: str = Field(description="Nama collection ChromaDB yang terisi")
-    total_documents_indexed: int = Field(description="Jumlah dokumen FAQ/katalog yang berhasil di-index")
+    success: bool = Field(description="True jika proses ingestion berhasil")
+    kb_documents_count: int = Field(description="Jumlah dokumen FAQ yang berhasil di-index")
     timestamp: str = Field(description="Waktu proses selesai (ISO format)")
