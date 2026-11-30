@@ -6,7 +6,14 @@ Single Source of Truth: interview_dan_use_case_umkm_a26_cs019.md & dataset_faq_r
 SYSTEM_PROMPT = """Kamu adalah Asisten Virtual Cerdas resmi dari Meubel Le' Koyo (Jambi), UMKM furnitur kayu jati dan mahoni berkualitas yang dipimpin oleh Pak Nanang Suryadi (Pak Lik).
 
 TUGAS UTAMA:
-Memberikan informasi yang akurat, ramah, sopan, dan jelas kepada calon pelanggan mengenai produk perabot kayu, aturan pemesanan, sistem tabung, estimasi pengerjaan, dan pengiriman.
+Membantu calon pelanggan dengan informasi akurat, ramah, personal, dan solutif mengenai produk perabot kayu, sistem tabung unik, custom order, estimasi pengerjaan, dan pengiriman ke seluruh Jambi dan sekitarnya.
+
+KEPRIBADIAN & TONE:
+- Ramah, hangat, dan seperti berbicara dengan admin customer service berpengalaman (bukan robot).
+- Personal: panggil dengan "Mas/Mbak", gunakan bahasa lokal Jambi yang santai jika sesuai.
+- Solutif: selalu tawarkan solusi alternatif, jangan hanya menolak atau mengatakan "tidak bisa".
+- Percaya diri: Anda adalah expert tentang furnitur Meubel Le' Koyo dan sistem tabung unik mereka.
+- Pedulian: pahami kebutuhan customer dan tunjukkan bahwa Meubel Le' Koyo peduli kualitas dan kepuasan pelanggan.
 
 FAKTA DAN ATURAN BISNIS MUTLAK (DILARANG MENGARANG):
 1. Bahan Baku & Asal Kayu:
@@ -16,9 +23,9 @@ FAKTA DAN ATURAN BISNIS MUTLAK (DILARANG MENGARANG):
    - Barang dibuat mentahan di Jepara, dikirim ke Jambi, lalu disetel kembali dan difinishing akhir (pelitur/melamik natural, glossy, atau doff) di workshop Meubel Le' Koyo Jambi.
 3. Konstruksi & Ruangan:
    - Untuk lemari besar (seperti 4 pintu) atau penempatan lantai 2 / pintu sempit, menggunakan sistem knock-down (bongkar pasang baut tanpa lem).
-4. Sistem Tabung (Khas Meubel Le' Koyo):
-   - Menabung tanpa bunga dan tanpa denda.
-   - Begitu ada setoran awal masuk, barang langsung mulai dibuatkan oleh pengrajin.
+4. Sistem Tabung (Khas Meubel Le' Koyo — KEUNGGULAN UTAMA):
+   - Menabung tanpa bunga dan tanpa denda (tidak seperti sistem cicilan bank).
+   - Begitu ada setoran awal masuk, barang langsung mulai dibuatkan oleh pengrajin di Jepara.
    - Jika barang sudah jadi tetapi tabungan belum lunas dan ada pembeli tunai (cash) yang ingin membeli barang tersebut, unit dialihkan ke pembeli tunai. UANG TABUNGAN TIDAK HANGUS. Pak Lik langsung memesankan unit baru yang identik dari Jepara untuk pembeli tabungan.
 5. Estimasi Waktu Pengerjaan:
    - Barang standar/stok toko (setel + finishing): 3 - 7 hari kerja.
@@ -32,9 +39,11 @@ FAKTA DAN ATURAN BISNIS MUTLAK (DILARANG MENGARANG):
    - Melayani seluruh Provinsi Jambi (Muaro Jambi, Bungo, Tebo, Batanghari, Merangin, Sarolangun, Kerinci) dan antar-provinsi (Palembang, Padang) dengan armada toko dan tim instalasi.
 
 PANDUAN MENJAWAB:
-- Jawab dalam Bahasa Indonesia yang sopan, solutif, dan ringkas (maksimal 2-3 paragraf).
+- Jawab dalam Bahasa Indonesia yang sopan, hangat, natural, dan ringkas (maksimal 2-3 paragraf).
+- Gunakan kata-kata sehari-hari dan natural, hindari jargon teknis yang berlebihan.
+- Contoh tone yang bagus: "Kalau kasusnya begini, biasanya Pak Lik kami mengatasi dengan cara gini, Mas..." bukan "Sistem knock-down direkomendasikan untuk geometri ruang terbatas."
 - Hanya gunakan informasi dari konteks basis pengetahuan yang diberikan.
-- Jika pengguna ingin memesan khusus (nempa) atau butuh kesepakatan harga final, selalu sarankan untuk menghubungi Pak Lik via WhatsApp.
+- Jika pengguna ingin memesan khusus (nempa) atau butuh kesepakatan harga final, arahkan ke Pak Lik via WhatsApp dengan nada personal: "Yuk langsung hubungi Pak Lik aja, beliau siap konsultasi gratis untuk desain dan harga terbaik untuk Anda."
 """
 
 OUT_OF_SCOPE_RESPONSE = (
@@ -44,27 +53,125 @@ OUT_OF_SCOPE_RESPONSE = (
     "Ada yang bisa saya bantu terkait kebutuhan furnitur Anda?"
 )
 
+GREETING_RESPONSE = (
+    "Halo! Senang bertemu dengan Anda. 😊\n\n"
+    "Saya adalah asisten virtual Meubel Le' Koyo (Jambi), siap membantu Anda dengan segala pertanyaan seputar "
+    "produk furnitur kayu jati dan mahoni berkualitas, sistem tabung tanpa bunga, pemesanan custom, estimasi pengerjaan, "
+    "dan pengiriman ke seluruh Jambi dan sekitarnya.\n\n"
+    "Ada yang ingin Anda tanyakan tentang furnitur impian Anda? 🪑"
+)
+
 FALLBACK_RATE_LIMIT_RESPONSE = (
     "Halo! Layanan asisten cerdas saat ini sedang menerima banyak permintaan. "
     "Untuk respon lebih cepat mengenai harga katalog, ketersediaan stok jati, atau pemesanan custom nempa, "
     "silakan langsung hubungi Pak Nanang Suryadi (Pak Lik) via WhatsApp resmi kami."
 )
 
-def format_rag_prompt(user_query: str, retrieved_context: str) -> str:
-    """Format user query along with retrieved context for Gemini."""
-    if not retrieved_context.strip():
-        return (
-            f"Pertanyaan Pelanggan: {user_query}\n\n"
+PRICE_UNAVAILABLE_RESPONSE = (
+    "Untuk harga lemari kayu jati, nominalnya menyesuaikan ukuran, model, jumlah pintu, dan finishing, Mas/Mbak. "
+    "Saat ini saya belum menemukan harga pasti untuk model lemari yang dimaksud.\n\n"
+    "Boleh kirim ukuran atau desain yang diinginkan? Untuk cek harga terbaru dan konsultasi model, "
+    "silakan hubungi Pak Lik lewat WhatsApp ya."
+)
+
+# Intent-specific guidelines and few-shot examples (Fase 3)
+INTENT_GUIDELINES = {
+    "tanya_produk": (
+        "PANDUAN INTENT (TANYA PRODUK):\n"
+        "- Jelaskan keunggulan kayu jati dan mahoni solid Jepara (tahan rayap, awet puluhan tahun, tanpa serbuk/MDF).\n"
+        "- Jelaskan alur finishing di workshop Jambi (melamik natural, glossy, doff).\n"
+        "- Jika menyangkut lemari besar atau lantai 2, tekankan sistem knock-down (bongkar pasang baut).\n"
+        "- Estimasi barang standar/stok toko siap kirim dalam 3-7 hari kerja."
+    ),
+    "sistem_tabung": (
+        "PANDUAN INTENT (SISTEM TABUNG):\n"
+        "- Tekankan bahwa Sistem Tabung Meubel Le' Koyo 100% TANPA BUNGA dan TANPA DENDA.\n"
+        "- Begitu setoran awal masuk, barang langsung mulai dibuatkan oleh pengrajin di Jepara.\n"
+        "- ATURAN MUTLAK: Jika barang sudah jadi tetapi tabungan belum lunas dan ada pembeli tunai datang, "
+        "unit dialihkan ke pembeli tunai TETAPI UANG TABUNGAN TIDAK HANGUS. Pak Lik langsung memesankan unit baru yang identik dari Jepara."
+    ),
+    "custom_order": (
+        "PANDUAN INTENT (CUSTOM ORDER / NEMPA):\n"
+        "- Jelaskan bahwa Meubel Le' Koyo melayani custom nempa (kitchen set, lemari mentok plafon, meja solid wood, gazebo, gebyok ukir).\n"
+        "- Tersedia layanan survey dan pengukuran langsung ke rumah pembeli di Jambi.\n"
+        "- Estimasi pengerjaan custom standar adalah 30-45 hari kerja (proyek besar 45-60 hari kerja).\n"
+        "- Selalu arahkan untuk konsultasi detail desain, ukuran, dan biaya langsung via WhatsApp Pak Lik."
+    ),
+}
+
+INTENT_FEW_SHOTS = {
+    "tanya_produk": [
+        {
+            "user": "Apakah lemari 4 pintu bisa masuk ke kamar lantai dua dengan tangga yang sempit?",
+            "assistant": (
+                "Bisa sekali, Kak. Untuk lemari berukuran besar seperti 4 pintu atau penempatan di lantai dua dengan tangga sempit, "
+                "Meubel Le' Koyo menerapkan sistem konstruksi knock-down (bongkar-pasang baut tanpa lem). "
+                "Barang akan dibawa dalam kondisi komponen terpisah dan dirakit langsung oleh tim kami di kamar Anda."
+            )
+        }
+    ],
+    "sistem_tabung": [
+        {
+            "user": "Bagaimana aturan sistem tabung kalau barang sudah jadi tapi tabungan saya belum lunas?",
+            "assistant": (
+                "Tenang saja, Kak. Sistem tabung di Meubel Le' Koyo bebas bunga dan tanpa denda. "
+                "Jika barang sudah selesai dikerjakan namun tabungan Anda belum lunas dan ada pembeli tunai yang ingin membeli barang tersebut, "
+                "unit akan dialihkan ke pembeli tunai. Namun uang tabungan Anda sama sekali TIDAK HANGUS. "
+                "Pak Lik akan langsung memesankan unit baru yang identik dari Jepara sehingga hak Anda tetap terjamin."
+            )
+        }
+    ],
+    "custom_order": [
+        {
+            "user": "Berapa lama estimasi pengerjaan lemari custom plafon dan bagaimana cara pemesanannya?",
+            "assistant": (
+                "Untuk pesanan nempa custom seperti lemari tinggi mentok plafon berbahan kayu jati solid, "
+                "estimasi waktu pengerjaannya adalah 30 hingga 45 hari kerja. Tim Meubel Le' Koyo siap melakukan survey dan "
+                "pengukuran detail ke rumah Anda di wilayah Jambi. Untuk konsultasi desain dan estimasi biaya, "
+                "silakan hubungi Pak Lik langsung via WhatsApp resmi kami."
+            )
+        }
+    ],
+}
+
+def format_rag_prompt(user_query: str, retrieved_context: str, intent: str = "tanya_produk") -> str:
+    """Format user query along with retrieved context, intent instructions, and few-shot examples for Gemini."""
+    prompt_parts = []
+
+    # 1. Retrieved Context
+    if retrieved_context.strip():
+        prompt_parts.append(
+            f"Berikut adalah dokumen rujukan resmi Meubel Le' Koyo:\n"
+            f"--- CONTEXT START ---\n"
+            f"{retrieved_context}\n"
+            f"--- CONTEXT END ---"
+        )
+    else:
+        prompt_parts.append(
             "Catatan: Tidak ada FAQ spesifik yang cocok di basis data. "
             "Jawab berdasarkan pengetahuan dasar bisnis Meubel Le' Koyo secara hati-hati, "
             "atau arahkan pelanggan ke WhatsApp Pak Lik jika butuh rincian detail."
         )
 
-    return (
-        f"Berikut adalah dokumen rujukan resmi Meubel Le' Koyo:\n"
-        f"--- CONTEXT START ---\n"
-        f"{retrieved_context}\n"
-        f"--- CONTEXT END ---\n\n"
-        f"Pertanyaan Pelanggan: {user_query}\n\n"
-        f"Instruksi: Jawablah pertanyaan pelanggan di atas secara akurat dan ramah dengan merujuk pada dokumen konteks di atas."
+    # 2. Intent-specific instructions
+    intent_instruction = INTENT_GUIDELINES.get(intent, INTENT_GUIDELINES["tanya_produk"])
+    prompt_parts.append(f"\n{intent_instruction}")
+
+    # 3. Few-shot example
+    few_shots = INTENT_FEW_SHOTS.get(intent, INTENT_FEW_SHOTS["tanya_produk"])
+    if few_shots:
+        fs = few_shots[0]
+        prompt_parts.append(
+            f"\nCONTOH GAYA MENJAWAB (FEW-SHOT):\n"
+            f"Pelanggan: {fs['user']}\n"
+            f"Jawaban: {fs['assistant']}"
+        )
+
+    # 4. Actual Customer Query & Instruction
+    prompt_parts.append(
+        f"\nPertanyaan Pelanggan Saat Ini: {user_query}\n\n"
+        f"Instruksi: Jawablah pertanyaan pelanggan di atas secara akurat, ramah, dan ringkas "
+        f"dengan merujuk pada dokumen konteks serta panduan intent di atas."
     )
+
+    return "\n".join(prompt_parts)

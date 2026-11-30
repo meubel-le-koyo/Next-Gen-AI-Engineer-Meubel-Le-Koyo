@@ -1,21 +1,29 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 from functools import lru_cache
 import os
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
     host: str = "0.0.0.0"
     port: int = 8000
     environment: str = "development"
     log_level: str = "info"
 
     # Internal auth (optional shared secret between Express and FastAPI)
-    internal_api_key: str = Field(default="", env="INTERNAL_API_KEY")
+    internal_api_key: str = Field(default="", validation_alias="INTERNAL_API_KEY")
 
     # Gemini LLM
-    gemini_api_key: str = Field(default="", env="GEMINI_API_KEY")
-    gemini_model: str = "gemini-1.5-flash"
-    gemini_fallback_model: str = "gemini-1.5-pro"
+    gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
+    gemini_model: str = "gemini-flash-lite-latest"
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
+    gemini_timeout_seconds: float = 2.5
+    gemini_fallback_timeout_seconds: float = 1.0
+
+    # Intent Classifier & Routing
+    intent_model_type: str = "svm"
+    intent_confidence_threshold: float = 0.50
 
     # ChromaDB & RAG
     chroma_persist_dir: str = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "chroma_db")
@@ -29,10 +37,6 @@ class Settings(BaseSettings):
     owner_name: str = "Pak Nanang Suryadi (Pak Lik)"
     umkm_name: str = "Meubel Le' Koyo"
     umkm_location: str = "Jambi"
-
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
 
 @lru_cache()
 def get_settings() -> Settings:

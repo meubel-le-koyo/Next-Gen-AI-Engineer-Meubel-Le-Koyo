@@ -3,9 +3,15 @@ import urllib.parse
 from typing import List, Dict, Any
 from app.config import get_settings
 from app.schemas.chat import ChatRequest, ChatResponse, SourceDocument, WhatsAppAction
-from app.core.prompts import OUT_OF_SCOPE_RESPONSE, format_rag_prompt
+from app.core.prompts import (
+    OUT_OF_SCOPE_RESPONSE,
+    GREETING_RESPONSE,
+    PRICE_UNAVAILABLE_RESPONSE,
+    format_rag_prompt,
+)
 from app.services.cache_service import faq_cache
 from app.services.guardrail_service import guardrail_service
+from app.services.intent_classifier import svm_classifier
 from app.services.vector_store import vector_store
 from app.services.gemini_service import gemini_service
 
@@ -39,8 +45,50 @@ class RAGService:
                 latency_ms=latency_ms
             )
 
-        # Step 2: Guardrail & Intent Classification
-        intent, is_out_of_scope = guardrail_service.classify_intent(query)
+        # Step 2: Guardrail & Intent Classification (Fase 3 Routing)
+        # 2a. Check if user is greeting (halo, hai, etc)
+        if guardrail_service.is_greeting(query):
+            latency_ms = int((time.perf_counter() - start_time) * 1000)
+            response_data = {
+                "reply": GREETING_RESPONSE,
+                "intent": "greeting",
+                "is_out_of_scope": False,
+                "sources": [],
+                "whatsapp_action": {
+                    "recommended": False,
+                    "phone": None,
+                    "url": None
+                }
+            }
+            faq_cache.set(query, response_data)
+            return ChatResponse(
+                reply=GREETING_RESPONSE,
+                intent="greeting",
+                is_out_of_scope=False,
+                sources=[],
+                whatsapp_action=WhatsAppAction(**response_data["whatsapp_action"]),
+                cached=False,
+                latency_ms=latency_ms
+            )
+
+        # 2b. First line defense: Hard Guardrail check for clear out-of-scope patterns
+        if guardrail_service.is_hard_out_of_scope(query):
+            intent = "out_of_scope"
+            is_out_of_scope = True
+        else:
+            # 2c. ML Intent Classification (SVM LinearSVC with character n-grams)
+            try:
+                predicted_intent, confidence = svm_classifier.predict(query)
+                # 2d. Check confidence threshold
+                if confidence >= settings.intent_confidence_threshold:
+                    intent = predicted_intent
+                    is_out_of_scope = (intent == "out_of_scope")
+                else:
+                    # Low confidence fallback: fallback to rule-based guardrail
+                    intent, is_out_of_scope = guardrail_service.classify_intent(query)
+            except Exception:
+                # Fallback to rule-based classification if model fails
+                intent, is_out_of_scope = guardrail_service.classify_intent(query)
 
         if is_out_of_scope:
             latency_ms = int((time.perf_counter() - start_time) * 1000)
@@ -69,11 +117,55 @@ class RAGService:
         # Step 3: Knowledge Retrieval from ChromaDB
         retrieved_raw = vector_store.search(query, top_k=settings.similarity_top_k)
 
-        # Filter by similarity threshold
+        # Filter by similarity threshold and reject unrelated sources for price questions.
         filtered_sources = [
             doc for doc in retrieved_raw
             if doc.get("score", 0.0) >= settings.similarity_threshold
         ]
+        lower_query = query.lower()
+        is_price_query = any(word in lower_query for word in ("harga", "biaya", "nominal", "berapa rupiah"))
+        if is_price_query:
+            price_terms = ("harga", "biaya", "nominal", "rupiah", "juta", "nego", "negosiasi")
+            filtered_sources = [
+                doc for doc in filtered_sources
+                if any(term in " ".join((
+                    doc.get("topik", ""),
+                    doc.get("pertanyaan", ""),
+                    doc.get("jawaban", ""),
+                )).lower() for term in price_terms)
+            ]
+
+        # Price query without a price-relevant FAQ must not be answered from unrelated context.
+        if is_price_query and not filtered_sources:
+            response_data = {
+                "reply": PRICE_UNAVAILABLE_RESPONSE,
+                "intent": intent,
+                "is_out_of_scope": False,
+                "sources": [],
+                "whatsapp_action": {
+                    "recommended": True,
+                    "phone": settings.owner_whatsapp_number,
+                    "url": None,
+                },
+            }
+            if settings.owner_whatsapp_number:
+                encoded_text = urllib.parse.quote(
+                    f"Halo {settings.owner_name}, saya ingin menanyakan harga: '{query}'."
+                )
+                response_data["whatsapp_action"]["url"] = (
+                    f"https://wa.me/{settings.owner_whatsapp_number}?text={encoded_text}"
+                )
+            faq_cache.set(query, response_data)
+            latency_ms = int((time.perf_counter() - start_time) * 1000)
+            return ChatResponse(
+                reply=response_data["reply"],
+                intent=intent,
+                is_out_of_scope=False,
+                sources=[],
+                whatsapp_action=WhatsAppAction(**response_data["whatsapp_action"]),
+                cached=False,
+                latency_ms=latency_ms,
+            )
 
         # Assemble context string
         context_parts = []
@@ -90,8 +182,8 @@ class RAGService:
 
         context_str = "\n\n".join(context_parts)
 
-        # Step 4: Prompt Construction & LLM Generation
-        prompt = format_rag_prompt(query, context_str)
+        # Step 4: Prompt Construction & LLM Generation (with intent-specific prompt template)
+        prompt = format_rag_prompt(query, context_str, intent=intent)
         history_dicts = [{"role": m.role, "content": m.content} for m in req.history[-6:]]
         reply = gemini_service.generate_chat_response(
             prompt=prompt,
@@ -126,7 +218,7 @@ class RAGService:
             "intent": intent,
             "is_out_of_scope": False,
             "sources": source_docs,
-            "whatsapp_action": whatsapp_action.dict()
+            "whatsapp_action": whatsapp_action.model_dump()
         })
 
         return ChatResponse(

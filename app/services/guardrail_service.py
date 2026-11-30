@@ -41,6 +41,32 @@ class GuardrailService:
         r'\b(kamar\s*set|pintu\s*3|pintu\s*4|bongkar\s*pasang|knock\s*down)\b'
     ]
 
+    GREETING_PATTERNS = [
+        r'^(halo|hai|hello|assalamualaikum|salam)[!.? ]*$',
+        r'^(selamat\s+(pagi|siang|sore|malam))[!.? ]*$',
+        r'^(apa\s+kabar|gimana\s+kabar)[!.? ]*$',
+    ]
+
+    def is_hard_out_of_scope(self, text: str) -> bool:
+        """
+        First-line deterministic guardrail: returns True if text matches explicit out-of-scope regex patterns.
+        """
+        lower_text = text.lower().strip()
+        for pattern in self.OUT_OF_SCOPE_PATTERNS:
+            if re.search(pattern, lower_text):
+                return True
+        return False
+
+    def is_greeting(self, text: str) -> bool:
+        """
+        Detect greeting/salam pembuka. Return True jika user sekedar sapa.
+        """
+        lower_text = text.lower().strip()
+        for pattern in self.GREETING_PATTERNS:
+            if re.search(pattern, lower_text):
+                return True
+        return False
+
     def classify_intent(self, text: str) -> Tuple[str, bool]:
         """
         Classifies intent and determines if query is out of scope.
@@ -49,9 +75,8 @@ class GuardrailService:
         lower_text = text.lower().strip()
 
         # 1. First priority: Check Out-of-Scope Guardrail
-        for pattern in self.OUT_OF_SCOPE_PATTERNS:
-            if re.search(pattern, lower_text):
-                return "out_of_scope", True
+        if self.is_hard_out_of_scope(lower_text):
+            return "out_of_scope", True
 
         # 2. Check Sistem Tabung
         for pattern in self.TABUNG_PATTERNS:
