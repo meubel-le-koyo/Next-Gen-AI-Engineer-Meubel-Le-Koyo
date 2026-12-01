@@ -70,6 +70,21 @@ def test_chat_validation_returns_400():
     assert client.post("/api/v1/chat", json={"message": "x", "history": [{"role": "system", "content": "x"}]}).status_code == 400
 
 
+def test_chat_multi_turn_with_long_assistant_history():
+    payload = {
+        "message": "Apakah ada garansi untuk perabot kayu jati?",
+        "history": [
+            {"role": "user", "content": "Bahan kayu apa yang dipakai?"},
+            {"role": "assistant", "content": "Kayu jati solid dari Jepara. " * 30}
+        ]
+    }
+    response = client.post("/api/v1/chat", json=payload)
+    assert response.status_code == 200
+    data = response.json()
+    assert "reply" in data
+    assert data["is_out_of_scope"] is False
+
+
 def test_auth_returns_401_when_key_configured():
     with patch.object(deps.settings, "internal_api_key", "test-secret"):
         assert client.post("/api/v1/chat", json={"message": "halo"}).status_code == 401

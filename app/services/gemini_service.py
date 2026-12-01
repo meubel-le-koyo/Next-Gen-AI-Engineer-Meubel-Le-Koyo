@@ -10,10 +10,10 @@ logger = logging.getLogger("ai_service.gemini")
 
 class GeminiService:
     """
-    Google Gemini LLM Client with automatic fallback mechanisms:
-    1. Primary Gemini model (gemini-flash-lite-latest)
-    2. Fallback model (gemini-3.5-flash-lite)
-    3. Direct Rule-based FAQ synthesis (0 downtime during rate-limits)
+    LLM Client with 3-level automatic fallback mechanism:
+    1. Primary: Google Gemini model (gemini-flash-lite-latest)
+    2. Fallback Secondary: Groq API (openai/gpt-oss-120b via native httpx)
+    3. Grounded Safety Net: Direct Rule-based FAQ synthesis (0 downtime & zero hallucination)
     """
     def __init__(self):
         self.api_key = settings.gemini_api_key
@@ -21,6 +21,9 @@ class GeminiService:
         self.fallback_model_name = settings.gemini_fallback_model
         self.timeout_seconds = settings.gemini_timeout_seconds
         self.fallback_timeout_seconds = settings.gemini_fallback_timeout_seconds
+        self.groq_api_key = settings.groq_api_key
+        self.groq_model = settings.groq_model
+        self.groq_timeout_seconds = settings.groq_timeout_seconds
         self._client_initialized = False
         self._cooldown_until = 0.0
         self._cooldown_seconds = 60.0
@@ -36,7 +39,37 @@ class GeminiService:
                 except Exception as e:
                     logger.warning(f"Failed to configure Gemini client: {e}")
             else:
-                logger.warning("GEMINI_API_KEY is not set. Rule-based synthesis will be used.")
+                logger.warning("GEMINI_API_KEY is not set. Secondary LLM / Rule-based synthesis will be used.")
+
+    def _call_groq(self, prompt: str) -> Optional[str]:
+        """
+        Level 2 Fallback: Groq LLM completion via native httpx (OpenAI-compatible).
+        """
+        if not self.groq_api_key:
+            return None
+        import httpx
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        headers = {
+            "Authorization": f"Bearer {self.groq_api_key}",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "model": self.groq_model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt[:4000]},
+            ],
+            "temperature": 0.2,
+            "max_tokens": 1536,
+        }
+        with httpx.Client(timeout=self.groq_timeout_seconds) as client:
+            res = client.post(url, headers=headers, json=payload)
+            res.raise_for_status()
+            data = res.json()
+            choices = data.get("choices", [])
+            if choices and "message" in choices[0] and "content" in choices[0]["message"]:
+                return choices[0]["message"]["content"].strip()
+        return None
 
     def generate_chat_response(
         self,
@@ -45,14 +78,22 @@ class GeminiService:
         chat_history: Optional[List[Dict[str, str]]] = None
     ) -> str:
         """
-        Generates completion. If rate limit or offline, gracefully falls back to source FAQ.
+        Generates completion across 3 resilience levels:
         Level 1: Primary Gemini model with strict timeout.
-        Level 2: Fallback Gemini model with strict timeout.
+        Level 2: Secondary Groq model (openai/gpt-oss-120b) or fallback Gemini.
         Level 3: Direct grounded FAQ retrieval synthesis (Deterministic & Zero Hallucination).
         """
         now = time.time()
-        # Circuit breaker: if quota exhausted recently, skip remote calls to preserve low latency (<50ms)
+        # Circuit breaker: if Gemini quota exhausted recently, try Groq before falling back to Level 3 FAQ
         if now < self._cooldown_until:
+            if self.groq_api_key:
+                try:
+                    groq_resp = self._call_groq(prompt)
+                    if groq_resp:
+                        return groq_resp
+                except Exception as e_groq:
+                    logger.warning(f"Groq fallback during Gemini cooldown failed: {e_groq}")
+
             if retrieved_sources and len(retrieved_sources) > 0:
                 top_source = retrieved_sources[0]
                 answer = top_source.get("jawaban", "")
@@ -62,20 +103,19 @@ class GeminiService:
 
         self._init_client()
 
+        # Level 1: Primary Gemini Model
         if self._client_initialized:
-            # Level 1: Primary Gemini Model
             try:
                 import google.generativeai as genai
                 model = genai.GenerativeModel(
                     model_name=self.model_name,
                     system_instruction=SYSTEM_PROMPT,
                     generation_config={
-                        "temperature": 0.2, # Low temp for factual grounding
+                        "temperature": 0.2,
                         "max_output_tokens": 512,
                     }
                 )
 
-                # ponytail: prompt trimming to 4000 chars for token conservation
                 safe_prompt = prompt[:4000]
                 response = model.generate_content(
                     safe_prompt,
@@ -86,47 +126,58 @@ class GeminiService:
                     return response.text.strip()
 
             except Exception as e:
-                logger.warning(
-                    f"Gemini Primary ({self.model_name}) failed: {e}. Attempting Level 2 fallback model ({self.fallback_model_name})."
-                )
+                err_str = str(e).lower()
+                if "429" in err_str or "quota" in err_str or "resourceexhausted" in type(e).__name__.lower():
+                    self._cooldown_until = time.time() + self._cooldown_seconds
+                    logger.warning(
+                        f"Quota exceeded on Gemini Primary ({self.model_name}). Circuit breaker activated for {self._cooldown_seconds}s."
+                    )
+                else:
+                    logger.warning(
+                        f"Gemini Primary ({self.model_name}) failed: {e}. Attempting Level 2 fallback model."
+                    )
 
-                # Level 2: Fallback Gemini Model
-                try:
-                    import google.generativeai as genai
-                    fallback_model = genai.GenerativeModel(
-                        model_name=self.fallback_model_name,
-                        system_instruction=SYSTEM_PROMPT,
-                        generation_config={"temperature": 0.2, "max_output_tokens": 512}
-                    )
-                    fallback_response = fallback_model.generate_content(
-                        prompt[:4000],
-                        request_options={"timeout": self.fallback_timeout_seconds}
-                    )
-                    if fallback_response and fallback_response.text:
-                        return fallback_response.text.strip()
-                except Exception as err2:
-                    err_str = str(err2).lower()
-                    if "429" in err_str or "quota" in err_str or "resourceexhausted" in type(err2).__name__.lower():
-                        self._cooldown_until = time.time() + self._cooldown_seconds
-                        logger.warning(
-                            f"Quota exceeded on Gemini models. Circuit breaker activated for {self._cooldown_seconds}s."
-                        )
-                    else:
-                        logger.warning(
-                            f"Gemini Fallback ({self.fallback_model_name}) failed: {err2}. Falling back to Level 3 Grounded FAQ Synthesis."
-                        )
+        # Level 2: Secondary Fallback (Groq first, then secondary Gemini if configured)
+        if self.groq_api_key:
+            try:
+                groq_resp = self._call_groq(prompt)
+                if groq_resp:
+                    return groq_resp
+            except Exception as e_groq:
+                logger.warning(f"Groq Fallback ({self.groq_model}) failed: {e_groq}.")
+
+        if self._client_initialized and self.fallback_model_name:
+            try:
+                import google.generativeai as genai
+                fallback_model = genai.GenerativeModel(
+                    model_name=self.fallback_model_name,
+                    system_instruction=SYSTEM_PROMPT,
+                    generation_config={"temperature": 0.2, "max_output_tokens": 512}
+                )
+                fallback_response = fallback_model.generate_content(
+                    prompt[:4000],
+                    request_options={"timeout": self.fallback_timeout_seconds}
+                )
+                if fallback_response and fallback_response.text:
+                    return fallback_response.text.strip()
+            except Exception as err2:
+                err_str = str(err2).lower()
+                if "429" in err_str or "quota" in err_str or "resourceexhausted" in type(err2).__name__.lower():
+                    self._cooldown_until = time.time() + self._cooldown_seconds
+                logger.warning(
+                    f"Gemini Fallback ({self.fallback_model_name}) failed: {err2}. Falling back to Level 3 Grounded FAQ Synthesis."
+                )
 
         # Level 3 Fallback: Direct grounded FAQ retrieval synthesis (Deterministic & Zero Hallucination)
         if retrieved_sources and len(retrieved_sources) > 0:
             top_source = retrieved_sources[0]
             answer = top_source.get("jawaban", "")
             topik = top_source.get("topik", "")
-            # Natural, friendly template dengan tone personal
             return (
                 f"Oke Mas/Mbak! Berdasarkan informasi database kami tentang {topik}:\n\n"
                 f"{answer}\n\n"
                 f"Kalau masih ada yang kurang jelas atau butuh detil lebih lanjut soal harga, estimasi, atau pemesanan, "
-                f"langsung hubungi Pak Lik aja via WhatsApp. Beliau siap konsultasi gratis dan bantu Anda dengan sebaik-baiknya. 😊"
+                f"langsung hubungi Pak Nanang Suryadi aja via WhatsApp. Beliau siap konsultasi gratis dan bantu Anda dengan sebaik-baiknya. 😊"
             )
 
         return FALLBACK_RATE_LIMIT_RESPONSE

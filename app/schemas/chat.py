@@ -3,7 +3,7 @@ from typing import Literal, Optional, List
 
 class Message(BaseModel):
     role: Literal["user", "assistant"] = Field(description="Role pengirim pesan")
-    content: str = Field(..., min_length=1, max_length=500, description="Isi pesan teks")
+    content: str = Field(..., min_length=1, max_length=4000, description="Isi pesan teks")
 
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=500, description="Pertanyaan atau pesan dari calon pembeli")
@@ -17,7 +17,7 @@ class SourceDocument(BaseModel):
 
 class WhatsAppAction(BaseModel):
     recommended: bool = Field(description="True jika percakapan disarankan dilanjutkan ke WhatsApp Owner")
-    phone: Optional[str] = Field(default=None, description="Nomor WhatsApp resmi Pak Lik")
+    phone: Optional[str] = Field(default=None, description="Nomor WhatsApp resmi Pak Nanang Suryadi")
     url: Optional[str] = Field(default=None, description="Tautan Click-to-Chat WhatsApp dengan pre-filled text")
 
 class ChatResponse(BaseModel):

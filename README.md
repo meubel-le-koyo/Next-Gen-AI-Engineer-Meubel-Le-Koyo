@@ -8,7 +8,7 @@ Microservice REST API berbasis **FastAPI**, **ChromaDB**, dan **Google Gemini AP
 
 ## 📌 Problem Statement
 
-**Meubel Le' Koyo** adalah UMKM furniture kayu jati & mahoni di Jambi dengan sistem penjualan unik: Sistem Tabungan (cicilan tanpa bunga) dan Custom Order (nempa). Tim penjualan Pak Lik mencatat pertanyaan berulang dari calon pembeli:
+**Meubel Le' Koyo** adalah UMKM furniture kayu jati & mahoni di Jambi dengan sistem penjualan unik: Sistem Tabungan (cicilan tanpa bunga) dan Custom Order (nempa). Tim penjualan Pak Nanang Suryadi mencatat pertanyaan berulang dari calon pembeli:
 - Produk apa saja yang tersedia? Berapa harganya?
 - Bagaimana cara Sistem Tabungan?
 - Bisa pesan custom? Berapa lama?

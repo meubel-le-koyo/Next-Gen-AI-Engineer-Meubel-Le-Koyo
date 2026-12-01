@@ -14,12 +14,17 @@ class Settings(BaseSettings):
     # Internal auth (optional shared secret between Express and FastAPI)
     internal_api_key: str = Field(default="", validation_alias="INTERNAL_API_KEY")
 
-    # Gemini LLM
+    # Gemini LLM (Level 1 Primary)
     gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
     gemini_model: str = "gemini-flash-lite-latest"
     gemini_fallback_model: str = "gemini-3.5-flash-lite"
-    gemini_timeout_seconds: float = 2.0
-    gemini_fallback_timeout_seconds: float = 0.75
+    gemini_timeout_seconds: float = 10.0
+    gemini_fallback_timeout_seconds: float = 8.0
+
+    # Groq LLM (Level 2 Secondary Fallback)
+    groq_api_key: str = Field(default="", validation_alias="GROQ_API_KEY")
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_timeout_seconds: float = 10.0
 
     # Intent Classifier & Routing
     intent_model_type: str = "svm"
@@ -34,7 +39,7 @@ class Settings(BaseSettings):
 
     # Business Contacts
     owner_whatsapp_number: str = "6281234567890"
-    owner_name: str = "Pak Nanang Suryadi (Pak Lik)"
+    owner_name: str = "Pak Nanang Suryadi"
     umkm_name: str = "Meubel Le' Koyo"
     umkm_location: str = "Jambi"
 

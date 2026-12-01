@@ -132,6 +132,7 @@ class TestFase3GeminiResilienceAndFallbacks:
         """Primary timeout should trigger fallback model."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_primary = MagicMock()
         mock_primary.generate_content.side_effect = DeadlineExceeded("Primary model timeout")
@@ -150,10 +151,25 @@ class TestFase3GeminiResilienceAndFallbacks:
             result = svc.generate_chat_response("Pertanyaan user", mock_sources)
             assert result == "Jawaban dari fallback model Gemini 1.5 Pro."
 
+    def test_fallback_level_2_groq_when_configured(self, mock_sources):
+        """When GROQ_API_KEY is configured, Groq takes precedence as Level 2 fallback."""
+        svc = GeminiService()
+        svc._client_initialized = True
+        svc.groq_api_key = "gsk_test_mock_key"
+
+        mock_primary = MagicMock()
+        mock_primary.generate_content.side_effect = DeadlineExceeded("Primary Gemini timeout")
+
+        with patch("google.generativeai.GenerativeModel", return_value=mock_primary), \
+             patch.object(svc, "_call_groq", return_value="Jawaban dari Groq Llama 3.3 70B."):
+            result = svc.generate_chat_response("Pertanyaan user", mock_sources)
+            assert result == "Jawaban dari Groq Llama 3.3 70B."
+
     def test_fallback_level_3_on_rate_limit_quota_exhausted(self, mock_sources):
         """ResourceExhausted (HTTP 429 rate limit / quota) should fall back to Level 3 FAQ synthesis."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_model = MagicMock()
         mock_model.generate_content.side_effect = ResourceExhausted("429 Resource has been exhausted (quota limit)")
@@ -167,6 +183,7 @@ class TestFase3GeminiResilienceAndFallbacks:
         """When both primary and secondary models time out, gracefully degrade to Level 3 synthesis."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_model = MagicMock()
         mock_model.generate_content.side_effect = DeadlineExceeded("504 Deadline Exceeded")
@@ -179,6 +196,7 @@ class TestFase3GeminiResilienceAndFallbacks:
         """When LLM fails and no sources retrieved, returns polite rate limit fallback."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_model = MagicMock()
         mock_model.generate_content.side_effect = Exception("API completely down")

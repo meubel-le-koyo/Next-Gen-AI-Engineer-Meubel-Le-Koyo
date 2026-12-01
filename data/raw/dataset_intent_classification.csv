@@ -61,7 +61,7 @@ INT-059,Bisa servis mesin cuci rusak atau AC bocor panggilan ke rumah?,out_of_sc
 INT-060,Apa rekomendasi film bioskop genre horor indonesia yang sedang tayang minggu ini?,out_of_scope,train
 INT-061,Apakah lemari hiasnya menggunakan kaca tebal tempered atau kaca biasa?,tanya_produk,train
 INT-062,Boleh menabung selama 6 bulan atau 1 tahun untuk lemari jati?,sistem_tabung,train
-INT-063,Apakah Pak Lik bisa datang ke rumah saya untuk mengukur lokasi custom kitchen set?,custom_order,train
+INT-063,Apakah Pak Nanang Suryadi bisa datang ke rumah saya untuk mengukur lokasi custom kitchen set?,custom_order,train
 INT-064,Pintu lemari 3 pintu apakah memakai engsel sendok atau engsel biasa?,tanya_produk,train
 INT-065,Kalau barang custom tidak pas ukurannya saat dipasang apakah diperbaiki gratis?,custom_order,train
 INT-066,Boleh nabung 100 ribu per minggu untuk beli meja belajar anak?,sistem_tabung,train
@@ -106,7 +106,7 @@ INT-104,Bagaimana alur dan prosedur pemesanan barang nempa di Meubel Le Koyo?,cu
 INT-105,Meja rias toletnya sudah termasuk cermin dan kursinya belum?,tanya_produk,train
 INT-106,Apakah ada batasan nominal minimal saat menyetor tabungan harian?,sistem_tabung,train
 INT-107,Bagaimana kalau barangnya sudah jadi tapi uang tabungan saya belum lunas?,sistem_tabung,train
-INT-108,Ingin konsultasi sistem tabung langsung dengan Pak Lik di WhatsApp.,sistem_tabung,train
+INT-108,Ingin konsultasi sistem tabung langsung dengan Pak Nanang Suryadi di WhatsApp.,sistem_tabung,train
 INT-109,Apakah bisa nempa lemari pakaian dengan ukuran custom tinggi mentok ke plafon atap?,custom_order,train
 INT-110,Kalau nempa daun meja saja apakah kayunya dijamin sudah kering oven dan tidak bengkok?,custom_order,train
 INT-111,Toko buka dari jam berapa sampai jam berapa hari Minggu?,tanya_produk,train
@@ -145,11 +145,11 @@ INT-143,Berapa lama waktu tunggu unit baru jika barang tabungan dialihkan ke pem
 INT-144,Berapa jarak tempuh berkendara mobil dari Kota Jambi ke Kota Padang?,out_of_scope,test
 INT-145,Bagaimana tips dan cara menurunkan berat badan 5 kg dalam waktu dua minggu?,out_of_scope,test
 INT-146,Maksimal berapa bulan jangka waktu menabung sampai lunas?,sistem_tabung,test
-INT-147,Apakah ada buku tabungan atau kwitansi resmi dari Pak Lik?,sistem_tabung,test
+INT-147,Apakah ada buku tabungan atau kwitansi resmi dari Pak Nanang Suryadi?,sistem_tabung,test
 INT-148,Ada kursi tamu jati yang harganya di bawah 5 juta?,tanya_produk,test
 INT-149,Untuk meja makan 6 kursi bahannya kayu jati atau mahoni?,tanya_produk,test
 INT-150,Apakah ada kursi teras model betawi atau mangkok?,tanya_produk,test
-INT-151,Apakah pemasangan kitchen set dan lemari plafon dikerjakan oleh tim Pak Lik?,custom_order,test
+INT-151,Apakah pemasangan kitchen set dan lemari plafon dikerjakan oleh tim Pak Nanang Suryadi?,custom_order,test
 INT-152,Barang ready stok di toko apakah sudah selesai dipelitur atau masih mentah?,tanya_produk,test
 INT-153,Bisa pinjam uang tunai atau gadai BPKB motor di sini tidak mas?,out_of_scope,test
 INT-154,Bisa beli satuan kursi teras saja tidak tanpa meja?,tanya_produk,test

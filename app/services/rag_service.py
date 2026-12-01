@@ -72,9 +72,14 @@ class RAGService:
             )
 
         # 2b. First line defense: Hard Guardrail check for clear out-of-scope patterns
-        if guardrail_service.is_hard_out_of_scope(query):
+        hard_out_of_scope = guardrail_service.is_hard_out_of_scope(query)
+        if hard_out_of_scope:
             intent = "out_of_scope"
             is_out_of_scope = True
+        elif guardrail_service.is_contact_question(query):
+            # Owner contact / store info questions stay in scope even if the SVM leans out_of_scope.
+            intent = "tanya_produk"
+            is_out_of_scope = False
         else:
             # 2c. ML Intent Classification (SVM LinearSVC with character n-grams)
             try:
@@ -90,7 +95,15 @@ class RAGService:
                 # Fallback to rule-based classification if model fails
                 intent, is_out_of_scope = guardrail_service.classify_intent(query)
 
-        if is_out_of_scope:
+        if is_out_of_scope and not hard_out_of_scope:
+            # Soft out-of-scope: keep the label, but let the LLM answer in context
+            # (a hard-guarded topic already returned the canned reply below).
+            soft_out_of_scope = True
+            intent = "out_of_scope"
+        else:
+            soft_out_of_scope = False
+
+        if is_out_of_scope and not soft_out_of_scope:
             latency_ms = int((time.perf_counter() - start_time) * 1000)
             response_data = {
                 "reply": OUT_OF_SCOPE_RESPONSE,
@@ -182,9 +195,9 @@ class RAGService:
 
         context_str = "\n\n".join(context_parts)
 
-        # Step 4: Prompt Construction & LLM Generation (with intent-specific prompt template)
-        prompt = format_rag_prompt(query, context_str, intent=intent)
+        # Step 4: Prompt Construction & LLM Generation (with intent-specific prompt template & chat history)
         history_dicts = [{"role": m.role, "content": m.content} for m in req.history[-6:]]
+        prompt = format_rag_prompt(query, context_str, intent=intent, chat_history=history_dicts)
         reply = gemini_service.generate_chat_response(
             prompt=prompt,
             retrieved_sources=filtered_sources,
@@ -193,8 +206,12 @@ class RAGService:
 
         # Step 5: WhatsApp Action Link Generation
         # Recommend WA if intent is custom_order, sistem_tabung, or high-value inquiry
-        recommend_wa = intent in ["custom_order", "sistem_tabung"] or any(
-            w in query.lower() for w in ["pesan", "order", "beli", "dp", "survey", "harga"]
+        recommend_wa = (
+            intent in ["custom_order", "sistem_tabung"]
+            or guardrail_service.is_contact_question(query)
+            or any(
+                w in query.lower() for w in ["pesan", "order", "beli", "dp", "survey", "harga"]
+            )
         )
 
         wa_url = None

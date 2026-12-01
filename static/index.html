@@ -59,7 +59,7 @@
         </div>
         <div class="bg-amber-50/80 border border-amber-200/60 rounded-2xl rounded-tl-sm p-3.5 text-sm shadow-xs text-stone-800">
           <p class="font-medium text-amber-900 mb-1">Halo! Selamat datang di Meubel Le' Koyo (Jambi) 🪑</p>
-          <p>Saya asisten virtual resmi Pak Lik (Nanang Suryadi). Saya siap membantu Anda mengenai furnitur kayu jati & mahoni solid asli Jepara, skema sistem tabung tanpa bunga, pesanan custom nempa, serta estimasi pengerjaan. Ada yang bisa saya bantu?</p>
+          <p>Saya asisten virtual resmi Pak Nanang Suryadi. Saya siap membantu Anda mengenai furnitur kayu jati & mahoni solid asli Jepara, skema sistem tabung tanpa bunga, pesanan custom nempa, serta estimasi pengerjaan. Ada yang bisa saya bantu?</p>
         </div>
       </div>
     </div>
@@ -145,7 +145,8 @@
           chatHistory.push({ role: "user", content: message });
           chatHistory.push({ role: "assistant", content: data.reply });
         } else {
-          appendErrorMessage(data.detail || "Terjadi kesalahan saat memproses pesan.");
+          const errMsg = data.detail || data.error || (data.details && data.details[0]?.msg) || "Terjadi kesalahan saat memproses pesan.";
+          appendErrorMessage(errMsg);
         }
       } catch (err) {
         removeLoadingBubble(loadingId);
@@ -193,7 +194,7 @@
         waBtnHtml = `
           <div class="mt-3">
             <a href="${data.whatsapp_action.url}" target="_blank" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-medium shadow-xs transition">
-              <i class="fa-brands fa-whatsapp text-sm"></i> Lanjut Chat WhatsApp Pak Lik
+              <i class="fa-brands fa-whatsapp text-sm"></i> Lanjut Chat WhatsApp Pak Nanang Suryadi
             </a>
           </div>
         `;

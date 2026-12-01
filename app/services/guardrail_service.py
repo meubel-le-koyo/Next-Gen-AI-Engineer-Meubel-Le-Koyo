@@ -41,6 +41,12 @@ class GuardrailService:
         r'\b(kamar\s*set|pintu\s*3|pintu\s*4|bongkar\s*pasang|knock\s*down)\b'
     ]
 
+    CONTACT_PATTERNS = [
+        r'\b(nomor|no\.?\s|wa\b|whatsapp|wa\s|telepon|telp|hp|contact|kontak|alamat|lokasi|dimana|di\s*mana|alamat\s*kedai|alamat\s*toko)\b',
+        r'\b(pak\s*(lik|nanang|suryadi)|pemilik|owner|pengusaha)\b',
+        r'\b(jam\s*(buka|tutup|operasional)|buka\s*jam|closing\s*time)\b'
+    ]
+
     GREETING_PATTERNS = [
         r'^(halo|hai|hello|assalamualaikum|salam)[!.? ]*$',
         r'^(selamat\s+(pagi|siang|sore|malam))[!.? ]*$',
@@ -67,6 +73,11 @@ class GuardrailService:
                 return True
         return False
 
+    def is_contact_question(self, text: str) -> bool:
+        """Detect questions about owner contact / store info — these belong in scope, answered by the LLM."""
+        lower_text = text.lower().strip()
+        return any(re.search(p, lower_text) for p in self.CONTACT_PATTERNS)
+
     def classify_intent(self, text: str) -> Tuple[str, bool]:
         """
         Classifies intent and determines if query is out of scope.
@@ -77,6 +88,10 @@ class GuardrailService:
         # 1. First priority: Check Out-of-Scope Guardrail
         if self.is_hard_out_of_scope(lower_text):
             return "out_of_scope", True
+
+        # 1b. Owner contact / store info questions stay in scope so the LLM can answer them.
+        if self.is_contact_question(lower_text):
+            return "tanya_produk", False
 
         # 2. Check Sistem Tabung
         for pattern in self.TABUNG_PATTERNS:
@@ -95,7 +110,7 @@ class GuardrailService:
 
         # ponytail: rule-based baseline; upgrade with Nabilla's fine-tuned model / embeddings
         # If words relate to furniture buying / ordering, default to tanya_produk, else check general relevance
-        furniture_context = ["beli", "pesan", "toko", "kayu", "perabot", "meubel", "furnitur", "mebel", "koyo", "lik"]
+        furniture_context = ["beli", "pesan", "toko", "kayu", "perabot", "meubel", "furnitur", "mebel", "koyo", "nanang"]
         if any(w in lower_text for w in furniture_context):
             return "tanya_produk", False
 

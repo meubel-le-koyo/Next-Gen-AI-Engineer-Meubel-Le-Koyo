@@ -76,11 +76,11 @@ GROUND_TRUTH_20_FAQ = [
     },
     {
         "q": "Apakah harga di katalog masih bisa dinegosiasikan?",
-        "keywords": ["whatsapp", "owner", "pak lik", "harga"]
+        "keywords": ["whatsapp", "owner", "pak nanang suryadi", "harga"]
     },
     {
         "q": "Apakah asisten AI ini bisa melayani transaksi pembayaran otomatis langsung di website?",
-        "keywords": ["tidak", "whatsapp", "owner", "pak lik"]
+        "keywords": ["tidak", "whatsapp", "owner", "pak nanang suryadi"]
     },
     {
         "q": "Bagaimana tips merawat perabot kayu jati agar tetap mengkilap dan awet tahan lama?",
