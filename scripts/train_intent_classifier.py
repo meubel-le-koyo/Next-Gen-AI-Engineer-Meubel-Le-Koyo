@@ -23,7 +23,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "raw"
 MODELS_DIR = Path(__file__).parent.parent / "models"
+REPORTS_DIR = Path(__file__).parent.parent / "reports"
 MODELS_DIR.mkdir(exist_ok=True)
+REPORTS_DIR.mkdir(exist_ok=True)
 
 INTENT_CLASSES = ["tanya_produk", "sistem_tabung", "custom_order", "out_of_scope"]
 
@@ -185,10 +187,11 @@ def main():
         'recommendation': f"Use {best_model_name} for production. F1-weighted: {results_all[best_idx]['f1_weighted']:.4f}"
     }
 
-    with open(MODELS_DIR / "evaluation_report.json", 'w') as f:
+    report_path = REPORTS_DIR / "evaluation_report.json"
+    with open(report_path, 'w') as f:
         json.dump(eval_report, f, indent=2)
 
-    print(f"✓ Saved evaluation report: {MODELS_DIR}/evaluation_report.json")
+    print(f"✓ Saved evaluation report: {report_path}")
     print("\n" + "="*60)
     print("Training complete!")
 
