@@ -325,3 +325,10 @@ Total: 7 passed in 5.80s
 - Guardrail service (rule-based + ML hybrid ready)
 
 ---
+
+## 📋 Fase 4 Audit & Fase 5 Integration
+
+For detailed endpoint compliance verification, environment setup, and deployment checklists:  
+→ **[PHASE4_AUDIT.md](PHASE4_AUDIT.md)** — Full audit against INTEGRATION_CONTRACT.md, integration gaps, Fase 5 checklist
+
+---
