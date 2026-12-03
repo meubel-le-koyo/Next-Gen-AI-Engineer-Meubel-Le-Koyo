@@ -31,15 +31,20 @@ INTENT_CLASSES = ["tanya_produk", "sistem_tabung", "custom_order", "out_of_scope
 
 
 def load_data():
-    """Load and split intent classification dataset."""
-    df = pd.read_csv(DATA_DIR / "dataset_intent_classification.csv")
+    """Load official intent classification dataset (DS upstream split)."""
+    train_df = pd.read_csv(DATA_DIR / "intent_train.csv")
+    test_df = pd.read_csv(DATA_DIR / "intent_test.csv")
 
-    train_df = df[df['split'] == 'train']
-    test_df = df[df['split'] == 'test']
-
-    print(f"Dataset loaded: {len(df)} total ({len(train_df)} train, {len(test_df)} test)")
+    print(f"Dataset loaded from official DS split: {len(train_df)} train, {len(test_df)} test")
     print(f"Class distribution (train): {train_df['intent'].value_counts().to_dict()}")
     print(f"Class distribution (test): {test_df['intent'].value_counts().to_dict()}")
+
+    # Verify leakage
+    train_texts = set(train_df['text'].str.lower().str.strip())
+    test_texts = set(test_df['text'].str.lower().str.strip())
+    overlap = train_texts & test_texts
+    if overlap:
+        raise ValueError(f"Data leakage detected: {len(overlap)} texts in both train and test!")
 
     return (train_df['text'].values, train_df['intent'].values,
             test_df['text'].values, test_df['intent'].values)

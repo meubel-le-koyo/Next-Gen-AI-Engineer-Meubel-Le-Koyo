@@ -1,30 +1,30 @@
 {
-  "timestamp": "2026-12-01T14:19:54.553769",
+  "timestamp": "2026-12-03T20:22:09.907886",
   "best_model": "SVM (LinearSVC, char 2-5 n-grams)",
   "models": [
     {
       "model": "Logistic Regression",
-      "accuracy": 0.875,
-      "f1_macro": 0.8654135338345864,
-      "f1_weighted": 0.8735902255639096,
+      "accuracy": 0.8125,
+      "f1_macro": 0.8201680672268906,
+      "f1_weighted": 0.8201680672268906,
       "per_class": {
         "tanya_produk": {
-          "precision": 0.8181818181818182,
-          "recall": 0.9,
-          "f1": 0.8571428571428571,
-          "support": 10
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666,
+          "support": 8
         },
         "sistem_tabung": {
-          "precision": 0.9,
-          "recall": 1.0,
-          "f1": 0.9473684210526315,
-          "support": 9
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333,
+          "support": 8
         },
         "custom_order": {
-          "precision": 0.8,
-          "recall": 0.8,
-          "f1": 0.8,
-          "support": 5
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.8235294117647058,
+          "support": 8
         },
         "out_of_scope": {
           "precision": 1.0,
@@ -35,26 +35,26 @@
       },
       "confusion_matrix": [
         [
-          9,
+          6,
           0,
-          1,
-          0
-        ],
-        [
-          0,
-          9,
-          0,
+          2,
           0
         ],
         [
           1,
+          7,
           0,
-          4,
           0
         ],
         [
           1,
-          1,
+          0,
+          7,
+          0
+        ],
+        [
+          2,
+          0,
           0,
           6
         ]
@@ -62,70 +62,80 @@
     },
     {
       "model": "SVM (LinearSVC, char 2-5 n-grams)",
-      "accuracy": 0.96875,
-      "f1_macro": 0.9603174603174602,
-      "f1_weighted": 0.9677579365079365,
+      "accuracy": 0.90625,
+      "f1_macro": 0.9081453634085213,
+      "f1_weighted": 0.9081453634085213,
       "per_class": {
         "tanya_produk": {
-          "precision": 0.9090909090909091,
+          "precision": 0.7272727272727273,
           "recall": 1.0,
-          "f1": 0.9523809523809523,
-          "support": 10
+          "f1": 0.8421052631578947,
+          "support": 8
         },
         "sistem_tabung": {
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "support": 9
+          "support": 8
         },
         "custom_order": {
           "precision": 1.0,
-          "recall": 0.8,
-          "f1": 0.8888888888888888,
-          "support": 5
+          "recall": 0.875,
+          "f1": 0.9333333333333333,
+          "support": 8
         },
         "out_of_scope": {
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
           "support": 8
         }
       },
       "confusion_matrix": [
         [
-          10,
+          8,
           0,
           0,
           0
         ],
         [
           0,
-          9,
+          8,
           0,
           0
         ],
         [
           1,
           0,
-          4,
+          7,
           0
         ],
         [
+          2,
           0,
           0,
-          0,
-          8
+          6
         ]
       ],
       "error_analysis": [
+        {
+          "text": "Bisa pinjam uang tunai atau gadai BPKB motor di sini tidak mas?",
+          "expected": "out_of_scope",
+          "predicted": "tanya_produk"
+        },
+        {
+          "text": "Apakah toko mebel ini menjual pulsa kuota internet telkomsel?",
+          "expected": "out_of_scope",
+          "predicted": "tanya_produk"
+        },
         {
           "text": "Berapa lama pengerjaan pintu gebyok jati sampai siap dipasang di lokasi?",
           "expected": "custom_order",
           "predicted": "tanya_produk"
         }
       ],
-      "error_count": 1
+      "error_count": 3
     }
   ],
-  "recommendation": "Use SVM (LinearSVC, char 2-5 n-grams) for production. F1-weighted: 0.9678"
+  "recommendation": "Use SVM (LinearSVC, char 2-5 n-grams) for production. F1-weighted: 0.9081"
 }
