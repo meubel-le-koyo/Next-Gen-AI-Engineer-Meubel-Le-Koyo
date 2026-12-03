@@ -48,27 +48,52 @@ class TestIntentClassifier:
 
 
 class TestIntentClassifierTraining:
-    """Test training pipeline."""
+    """Test training pipeline on official DS split."""
 
     @pytest.fixture(scope="module")
     @classmethod
-    def dataset(cls):
-        """Load dataset once for all tests."""
-        df = pd.read_csv(Path(__file__).parent.parent / "data" / "raw" / "dataset_intent_classification.csv")
+    def dataset_train(cls):
+        """Load official training dataset."""
+        df = pd.read_csv(Path(__file__).parent.parent / "data" / "raw" / "intent_train.csv")
         return df
 
-    def test_dataset_structure(self, dataset):
-        """Verify dataset format."""
-        assert 'text' in dataset.columns
-        assert 'intent' in dataset.columns
-        assert 'split' in dataset.columns
-        assert len(dataset) == 170
-        assert dataset['split'].value_counts()['train'] == 138
-        assert dataset['split'].value_counts()['test'] == 32
-        assert set(dataset.loc[dataset['id_sample'].str.startswith('SYN-'), 'split']) == {'train'}
+    @pytest.fixture(scope="module")
+    @classmethod
+    def dataset_test(cls):
+        """Load official test dataset."""
+        df = pd.read_csv(Path(__file__).parent.parent / "data" / "raw" / "intent_test.csv")
+        return df
 
-    def test_class_distribution(self, dataset):
-        """Check all 4 classes present."""
-        intents = dataset['intent'].unique()
-        assert len(intents) == 4
-        assert set(intents) == {"tanya_produk", "sistem_tabung", "custom_order", "out_of_scope"}
+    def test_dataset_train_structure(self, dataset_train):
+        """Verify training dataset format and size."""
+        assert 'id_sample' in dataset_train.columns
+        assert 'text' in dataset_train.columns
+        assert 'intent' in dataset_train.columns
+        assert len(dataset_train) == 128
+        assert dataset_train['text'].nunique() == 128  # No duplicates
+        assert set(dataset_train['intent'].unique()) == {"tanya_produk", "sistem_tabung", "custom_order", "out_of_scope"}
+
+    def test_dataset_test_structure(self, dataset_test):
+        """Verify test dataset format and size."""
+        assert 'id_sample' in dataset_test.columns
+        assert 'text' in dataset_test.columns
+        assert 'intent' in dataset_test.columns
+        assert len(dataset_test) == 32
+        assert dataset_test['text'].nunique() == 32  # No duplicates
+        assert set(dataset_test['intent'].unique()) == {"tanya_produk", "sistem_tabung", "custom_order", "out_of_scope"}
+
+    def test_no_leakage_between_splits(self, dataset_train, dataset_test):
+        """Verify train and test have no text overlap."""
+        train_texts = set(dataset_train['text'].str.lower().str.strip())
+        test_texts = set(dataset_test['text'].str.lower().str.strip())
+        assert train_texts.isdisjoint(test_texts), "Train and test texts overlap!"
+
+    def test_class_distribution_train(self, dataset_train):
+        """Check balanced 4 classes in training set (32 per class)."""
+        dist = dataset_train['intent'].value_counts().to_dict()
+        assert dist == {"tanya_produk": 32, "custom_order": 32, "sistem_tabung": 32, "out_of_scope": 32}
+
+    def test_class_distribution_test(self, dataset_test):
+        """Check balanced 4 classes in test set (8 per class)."""
+        dist = dataset_test['intent'].value_counts().to_dict()
+        assert dist == {"tanya_produk": 8, "custom_order": 8, "sistem_tabung": 8, "out_of_scope": 8}

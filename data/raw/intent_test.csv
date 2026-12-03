@@ -1,0 +1,33 @@
+id_sample,text,intent
+INT-105,Meja rias toletnya sudah termasuk cermin dan kursinya belum?,tanya_produk
+INT-106,Apakah ada batasan nominal minimal saat menyetor tabungan harian?,sistem_tabung
+INT-012,Tolong buatkan teks pidato sambutan ketua RT pada malam perayaan 17 Agustus.,out_of_scope
+INT-153,Bisa pinjam uang tunai atau gadai BPKB motor di sini tidak mas?,out_of_scope
+INT-087,Bagaimana ramalan cuaca di Kota Jambi untuk hari ini dan besok siang?,out_of_scope
+INT-046,Kenapa sistem tabung Le Koyo tidak menerapkan denda keterlambatan?,sistem_tabung
+INT-036,Bagaimana bukti pencatatan uang tabungan yang sudah saya setorkan?,sistem_tabung
+INT-150,Apakah ada kursi teras model betawi atau mangkok?,tanya_produk
+INT-101,"Saya punya kaki meja kerja elektrik hidrolik, apakah bisa pesan daun mejanya saja?",custom_order
+INT-048,Apakah toko mebel ini menjual pulsa kuota internet telkomsel?,out_of_scope
+INT-154,Bisa beli satuan kursi teras saja tidak tanpa meja?,tanya_produk
+INT-145,Bagaimana tips dan cara menurunkan berat badan 5 kg dalam waktu dua minggu?,out_of_scope
+INT-044,Bisa nempa meja resepsionis hotel atau kantor dari kayu jati gelondongan?,custom_order
+INT-052,Jika barang sudah dipajang di toko apakah boleh dipegang orang lain saat saya masih nabung?,sistem_tabung
+INT-107,Bagaimana kalau barangnya sudah jadi tapi uang tabungan saya belum lunas?,sistem_tabung
+INT-056,Bisa request jenis ukiran minimalis kontemporer bukan ukiran jepara klasik?,custom_order
+INT-100,Apakah bahan perabotannya didatangkan langsung dari Jepara?,tanya_produk
+INT-093,Bagaimana cara membuat resume CV lamaran kerja yang menarik HRD?,out_of_scope
+INT-115,Bisa kirim foto model kursi tamu madura ukir yang ada di toko?,tanya_produk
+INT-008,Kalau lemari 4 pintu apakah muat lewat pintu kamar standar 2 meter?,tanya_produk
+INT-092,Apakah bisa konsultasi sketsa gambar meja kantor custom lewat WhatsApp?,custom_order
+INT-049,Sistem tabung ini berlaku untuk pembeli di luar Kota Jambi juga tidak?,sistem_tabung
+INT-068,Apa saja gejala awal infeksi penyakit demam berdarah dengue pada anak?,out_of_scope
+INT-062,Boleh menabung selama 6 bulan atau 1 tahun untuk lemari jati?,sistem_tabung
+INT-089,Apakah ada garansi kalau kayu jatinya melengkung atau retak?,tanya_produk
+INT-057,Harga meja guru atau meja kerja setengah biro berapaan ya?,tanya_produk
+INT-028,Tuliskan resep cara memasak gulai ikan patin khas Jambi yang lezat.,out_of_scope
+INT-080,Bisa nempa meja bar mini untuk dapur bersih rumah tinggal?,custom_order
+INT-072,Apakah sistem tabung ini sama seperti kredit leasing atau ada bunganya?,sistem_tabung
+INT-141,Berapa lama pengerjaan pintu gebyok jati sampai siap dipasang di lokasi?,custom_order
+INT-070,Apakah tukang di Jepara langsung membuat barang custom dari awal?,custom_order
+INT-090,Bisa bikin mimbar masjid ukir jati kaligrafi untuk langgar kampung?,custom_order

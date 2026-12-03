@@ -8,7 +8,7 @@ class Message(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=500, description="Pertanyaan atau pesan dari calon pembeli")
     history: List[Message] = Field(default_factory=list, max_length=10, description="Riwayat obrolan sebelumnya untuk konteks multi-turn")
-    session_id: Optional[str] = Field(default=None, description="Identifier sesi percakapan opsional")
+    session_id: str = Field(..., description="Identifier sesi percakapan (UUID, wajib untuk tracking & history persistence ke backend)")
 
 class SourceDocument(BaseModel):
     id_faq: str = Field(description="ID dokumen FAQ referensi (misal: FAQ-01)")
