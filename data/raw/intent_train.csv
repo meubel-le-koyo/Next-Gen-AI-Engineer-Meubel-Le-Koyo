@@ -1,0 +1,249 @@
+id_sample,text,intent
+INT-131,Bagaimana cara menyembuhkan sakit gigi berlubang tanpa harus ke dokter?,out_of_scope
+INT-053,Tolong tuliskan kode pemrograman python untuk deteksi wajah menggunakan opencv.,out_of_scope
+INT-109,Apakah bisa nempa lemari pakaian dengan ukuran custom tinggi mentok ke plafon atap?,custom_order
+INT-086,Berapa kurs nilai tukar rupiah terhadap dollar Amerika Serikat saat ini?,out_of_scope
+INT-099,Bisa buat kusen dan jendela ukir gebyok satu rumah penuh?,custom_order
+INT-033,Saya mau custom tempat tidur laci bawah kayu mahoni ukuran 160x200 bisa?,custom_order
+INT-116,Apakah uang muka sistem tabung minimal 10% atau bebas berapa saja?,sistem_tabung
+INT-098,Bisa pesan rak buku dinding perpustakaan kayu jati custom tinggi 3 meter?,custom_order
+INT-128,Tolong terjemahkan paragraf ini ke dalam bahasa Jepang dan Mandarin.,out_of_scope
+INT-120,Bisa nempa partisi pembatas ruangan ukir tembus motif batik jepara?,custom_order
+INT-007,Jelaskan perbedaan antara teori fisika kuantum dengan mekanika klasik.,out_of_scope
+INT-065,Kalau barang custom tidak pas ukurannya saat dipasang apakah diperbaiki gratis?,custom_order
+INT-146,Maksimal berapa bulan jangka waktu menabung sampai lunas?,sistem_tabung
+INT-095,Rekomendasikan hotel murah berbintang tiga di pusat Kota Palembang.,out_of_scope
+INT-114,Tolong buatkan puisi cinta romantis empat bait untuk ulang tahun pacar.,out_of_scope
+INT-066,Boleh nabung 100 ribu per minggu untuk beli meja belajar anak?,sistem_tabung
+INT-041,Bisa tidak sistem tabung dipakai buat pesan barang nempa seperti gazebo?,sistem_tabung
+INT-074,Siapakah gubernur provinsi Jambi yang sedang menjabat periode ini?,out_of_scope
+INT-125,Apakah barang pesanan langsung dibuatkan begitu saya setor uang pertama?,sistem_tabung
+INT-045,Apakah uang tabungan saya hangus jika ada pembeli cash yang ambil barangnya?,sistem_tabung
+INT-026,Katalog produk jati terbarunya bisa dilihat di mana ya?,tanya_produk
+INT-138,Bagaimana cara mengecek sisa saldo tabungan pesanan mebel saya?,sistem_tabung
+INT-156,"Syarat dokumen untuk ikut sistem tabung apa saja, apakah butuh KTP dan slip gaji?",sistem_tabung
+INT-022,Saya pedagang kecil mau beli bufet TV pakai sistem tabungan harian bisa?,sistem_tabung
+INT-021,Bisa bayar lewat transfer m-banking BCA atau Mandiri?,tanya_produk
+INT-077,Siapa penemu lampu pijar dan bola lampu listrik pertama di dunia?,out_of_scope
+INT-159,Ukuran lemari 4 pintu berapa panjang dan tingginya?,tanya_produk
+INT-040,Siapa pemenang piala dunia sepak bola FIFA tahun 2022 di Qatar?,out_of_scope
+INT-016,Siapa nama presiden Republik Indonesia yang terpilih pada pemilu 2024?,out_of_scope
+INT-035,Apakah ada sketsa atau gambar desain sebelum barang custom dikerjakan di Jepara?,custom_order
+INT-034,Apakah mebel ini pakai kayu jati asli dari Jepara atau kayu olahan?,tanya_produk
+INT-094,Bisa modifikasi bentuk sandaran kursi tamu model eropa klasik?,custom_order
+INT-003,Apakah menerima pesanan meja rapat oval ukuran 4 meter untuk kantor instansi?,custom_order
+INT-091,Bisa bikin lemari khusus sesuai ukuran dinding kamar saya yang miring?,custom_order
+INT-113,Ada lemari hias pajangan kaca yang tinggi tidak mas?,tanya_produk
+INT-157,Setoran tabungan bisa via transfer rekening bank atau harus datang ke toko?,sistem_tabung
+INT-140,"Kalau tiba-tiba saya batal beli barang, uang tabungan bisa ditarik kembali?",sistem_tabung
+INT-096,Apakah bisa memesan rumah kayu joglo jati full untuk vila di daerah pegunungan?,custom_order
+INT-001,Setelah lunas apakah barang langsung diantar ke rumah saya gratis?,sistem_tabung
+INT-064,Pintu lemari 3 pintu apakah memakai engsel sendok atau engsel biasa?,tanya_produk
+INT-059,Bisa servis mesin cuci rusak atau AC bocor panggilan ke rumah?,out_of_scope
+INT-139,Berapa biaya tambahan jika minta kayu jati perhutani TPK kualitas grade A?,custom_order
+INT-055,Apakah tabungan mebel ini bisa dipindah tangankan ke nama keluarga lain?,sistem_tabung
+INT-135,Tolong rangkumkan artikel berita politik nasional hari ini di kompas.,out_of_scope
+INT-038,Kalau sudah lunas 80% apakah barangnya sudah boleh dibawa pulang dulu?,sistem_tabung
+INT-119,Apakah ada paket kamar set pengantin yang lengkap dengan meja tolet?,tanya_produk
+INT-006,Bisa buatkan daun meja solid wood jati ukuran 180 x 80 cm tebal 4 cm?,custom_order
+INT-083,Berapa harga bufet TV minimalis yang rendah?,tanya_produk
+INT-013,Bagaimana strategi bermain catur pembukaan queen gambit declined?,out_of_scope
+INT-118,Berapa lama proses pembuatan barang nempa khusus dari pengrajin Jepara?,custom_order
+INT-136,Bagaimana penjelasan aturan sistem tabung di Meubel Le Koyo?,sistem_tabung
+INT-015,Bisa pesan bale-bale santai ukir jati dengan ukiran nama keluarga?,custom_order
+INT-023,Berapa harga motor Honda Vario 160 terbaru di dealer motor Jambi?,out_of_scope
+INT-103,Bisa beli tiket konser musik coldplay di website ini?,out_of_scope
+INT-079,Berapa nomor telepon atau WhatsApp resmi Meubel Le Koyo?,tanya_produk
+INT-082,Berapa harga tiket pesawat penerbangan dari Jambi ke Jakarta besok?,out_of_scope
+INT-047,Bisa buat perabot dari foto desain yang saya ambil dari Pinterest atau Instagram?,custom_order
+INT-124,Tolong carikan lirik lagu daerah Batanghari Jambi dan penciptanya.,out_of_scope
+INT-097,Apakah ada batasan ukuran maksimal untuk pesanan perabot kayu custom?,custom_order
+INT-058,Bisa pesan hiasan cermin dinding ukir daun emas custom?,custom_order
+INT-149,Untuk meja makan 6 kursi bahannya kayu jati atau mahoni?,tanya_produk
+INT-005,Bagaimana cara memperbaiki layar sentuh handphone android yang pecah?,out_of_scope
+INT-014,Berapa biaya ongkos kirim untuk luar Kota Jambi?,tanya_produk
+INT-024,Kenapa barang nempa custom harganya lebih mahal dibanding barang standar toko?,custom_order
+INT-132,Ada meja kasir untuk toko dari bahan jati?,tanya_produk
+INT-071,Apa jadwal waktu sholat subuh dan maghrib untuk wilayah Kota Jambi hari ini?,out_of_scope
+INT-078,Bisa bikin meja kayu utuh tanpa sambungan panjang 5 meter seperti meja sultan?,custom_order
+INT-025,Kursi tamu sudut minimalis harganya berapa ya min?,tanya_produk
+INT-009,Berapa skor pertandingan sepak bola Manchester United vs Liverpool kemarin?,out_of_scope
+INT-027,Kapan hak kepemilikan barang diserahkan ke pelanggan sistem tabung?,sistem_tabung
+INT-088,"Apakah benar kalau barang selesai lalu ada pembeli tunai, barangnya dijual dulu?",sistem_tabung
+INT-085,"Kalau kamar saya di lantai dua, apakah karyawan toko yang bantu angkat ke atas?",tanya_produk
+INT-122,Siapa yang mengelola pencatatan dana tabungan pelanggan mebel?,sistem_tabung
+INT-152,Barang ready stok di toko apakah sudah selesai dipelitur atau masih mentah?,tanya_produk
+INT-060,Apa rekomendasi film bioskop genre horor indonesia yang sedang tayang minggu ini?,out_of_scope
+INT-010,Kalau saya mau bayar sisa tabungan sekaligus di awal bulan depan boleh?,sistem_tabung
+INT-002,Berapa harga meja makan sultan kayu utuh tanpa resin untuk kolektor?,tanya_produk
+INT-017,Apakah ada stok lemari pakaian 3 pintu bahan kayu jati?,tanya_produk
+INT-133,Bagaimana cara mendaftar akun rekening saham di aplikasi bibit?,out_of_scope
+INT-043,Apakah harga barang sistem tabung lebih mahal daripada beli cash?,sistem_tabung
+INT-029,Saya mau beli kursi sudut jati tapi mau nyicil lewat sistem tabung gimana caranya?,sistem_tabung
+INT-108,Ingin konsultasi sistem tabung langsung dengan Pak Lik di WhatsApp.,sistem_tabung
+INT-042,Kalau saya nabung tiap minggu jumlahnya bebas atau ditentukan toko?,sistem_tabung
+INT-112,Apa isi amanat undang-undang dasar 1945 pasal 33 ayat 3?,out_of_scope
+INT-160,Kualitas kayu jati yang dipakai grade apa ya mas?,tanya_produk
+INT-076,Berapa estimasi waktu pengiriman barang custom dari Jepara ke Jambi?,custom_order
+INT-031,Bisa bantu hacking akun instagram mantan yang di-private?,out_of_scope
+INT-051,Apakah toko menerima pesanan kitchen set minimalis polos bahan jati atau mahoni?,custom_order
+INT-037,Ada promo diskon potongan harga untuk pembelian kamar set?,tanya_produk
+INT-032,Berapa harga emas antam per gram hari ini di pegadaian?,out_of_scope
+INT-011,Ada stok meja makan bundar putar tidak?,tanya_produk
+INT-142,Berapa biaya kuliah jurusan teknik informatika di universitas jambi?,out_of_scope
+INT-117,Apakah sistem tabung memerlukan survei rumah atau BI checking?,sistem_tabung
+INT-110,Kalau nempa daun meja saja apakah kayunya dijamin sudah kering oven dan tidak bengkok?,custom_order
+INT-020,Bagaimana cara menghitung rumus integral parsial dalam matematika dasar?,out_of_scope
+INT-067,Apakah sistem tabung kena denda kalau saya terlambat setor bulan depan?,sistem_tabung
+INT-102,Apakah barang nempa diantar dalam bentuk pretelan kayu lalu disetel di Jambi?,custom_order
+INT-148,Ada kursi tamu jati yang harganya di bawah 5 juta?,tanya_produk
+INT-144,Berapa jarak tempuh berkendara mobil dari Kota Jambi ke Kota Padang?,out_of_scope
+INT-069,Berapa lama proses finishing kalau barangnya ready stok?,tanya_produk
+INT-129,Bisa order makanan sate padang atau nasi uduk lewat bot ini?,out_of_scope
+INT-126,Apakah lemari 4 pintu bisa dibongkar pasang baut knock down?,tanya_produk
+INT-151,Apakah pemasangan kitchen set dan lemari plafon dikerjakan oleh tim Pak Lik?,custom_order
+INT-155,Berapa berat kira-kira satu set kursi tamu madura?,tanya_produk
+INT-004,Berapa uang muka minimal atau DP awal untuk mulai sistem tabung?,sistem_tabung
+INT-019,Bisa tidak ikut sistem tabung untuk pembelian kamar set pengantin?,sistem_tabung
+INT-081,Warna finishing peliturnya bisa pilih natural doff atau glossy mengkilap?,tanya_produk
+INT-075,Berapa uang muka atau DP untuk memulai pesanan barang nempa custom?,custom_order
+INT-137,Berapa harga lemari pakaian 3 pintu di toko sekarang?,tanya_produk
+INT-143,Berapa lama waktu tunggu unit baru jika barang tabungan dialihkan ke pembeli tunai?,sistem_tabung
+INT-121,Bisa bantu pasang lemari di rumah pembeli langsung?,tanya_produk
+INT-104,Bagaimana alur dan prosedur pemesanan barang nempa di Meubel Le Koyo?,custom_order
+INT-084,Berapa biaya pembuatan kitchen set huruf L kayu jati per meter?,custom_order
+INT-111,Toko buka dari jam berapa sampai jam berapa hari Minggu?,tanya_produk
+INT-061,Apakah lemari hiasnya menggunakan kaca tebal tempered atau kaca biasa?,tanya_produk
+INT-050,Toko Meubel Le Koyo lokasinya di sebelah mana di Jambi?,tanya_produk
+INT-158,Apakah sistem tabungan ini akadnya amanah dan syariah tanpa riba?,sistem_tabung
+INT-123,Kapan proses pembuatan barang saya dimulai kalau ikut sistem tabung?,sistem_tabung
+INT-127,"Kalau barang saya dijual ke pembeli tunai, nasib uang tabungan saya bagaimana?",sistem_tabung
+INT-073,Apakah chatbot ini buatan openai chatgpt atau google gemini?,out_of_scope
+INT-130,Berapa kisaran harga gazebo pendopo kayu jati ukir ukuran 2x3 meter?,custom_order
+INT-147,Apakah ada buku tabungan atau kwitansi resmi dari Pak Lik?,sistem_tabung
+INT-030,Tolong berikan rekomendasi skincare untuk kulit berjerawat dan kusam.,out_of_scope
+INT-039,Apakah meja belajar anak tersedia bahan mahoni?,tanya_produk
+INT-018,Apakah melayani pengiriman sampai ke Muaro Jambi atau Bangko?,tanya_produk
+INT-134,Apakah bisa pesan pintu gebyok ukir jepara full ukiran untuk rumah baru?,custom_order
+INT-063,Apakah Pak Lik bisa datang ke rumah saya untuk mengukur lokasi custom kitchen set?,custom_order
+INT-054,Apakah dipan tempat tidur pengantin bisa dipesan ukuran no 1 180x200?,tanya_produk
+129,hargo lemari jati berapo?,tanya_produk
+130,lemari pakaian model terbaru ado dak?,tanya_produk
+131,kontak toko biso dikasih?,tanya_produk
+132,"pak, meja makan hargonyo brp?",tanya_produk
+133,kursi tamu ado model lain dak?,tanya_produk
+134,biso minta foto barangnyo?,tanya_produk
+135,lemari jati msh ado dak?,tanya_produk
+136,brp hargo bufet tv?,tanya_produk
+137,toko bukak jam brp?,tanya_produk
+138,meja makan bahannyo kayu apo?,tanya_produk
+139,meja iko ukurannyo brp?,tanya_produk
+140,ada stok kursi jati gk?,tanya_produk
+141,"pak, katalog nyo biso dikirim ke wa dak?",tanya_produk
+142,hargo meja makan brp ya?,tanya_produk
+143,lemari 3 pintu ado dak?,tanya_produk
+144,brp hrga kursi tamu?,tanya_produk
+145,bisa liat foto lemari yg ini?,tanya_produk
+146,barangnyo ready stok dak?,tanya_produk
+147,lokasi toko dimano?,tanya_produk
+148,"pak, hargo dipan brp?",tanya_produk
+149,"pak, angsuran per bulan biso dak?",sistem_tabung
+150,"pak, sistem angsurannyo cak mano?",sistem_tabung
+151,klo nak nyicil gmn caronyo?,sistem_tabung
+152,berapa uang muka untuk mulai menabung?,sistem_tabung
+153,minimal setor pertama berapo?,sistem_tabung
+154,dp nyo minimal berapo persen?,sistem_tabung
+155,setor tabungan tiap minggu biso dak?,sistem_tabung
+156,kalau pembayaran tertunda gmn pak?,sistem_tabung
+157,klo nak lunasin lebih awal bs?,sistem_tabung
+158,setoran bulanan brp?,sistem_tabung
+159,biso bayar lebih dari setoran dak?,sistem_tabung
+160,kalau dak biso bayar bulan iko gmn?,sistem_tabung
+161,dp biso dicicil dak?,sistem_tabung
+162,tabungan iko berapo lamo?,sistem_tabung
+163,duit tabungan biso diambil balik dak?,sistem_tabung
+164,nyicilnyo mulai kapan?,sistem_tabung
+165,klo telat setor kena denda dak?,sistem_tabung
+166,biso setor lewat transfer dak?,sistem_tabung
+167,blm lunas tapi nak ambil barang biso dak?,sistem_tabung
+168,cara ikut sistem tabung cak mano?,sistem_tabung
+169,biso bikin lemari ukuran dewek dak?,custom_order
+170,nak buat meja sesuai ukuran kamar,custom_order
+171,kitchen set biso dibuat sesuai ukuran rumah?,custom_order
+172,desainnyo biso dari aku dewek dak?,custom_order
+173,nak buat lemari mepet dinding kamar,custom_order
+174,meja belajar biso dibuat lebih panjang?,custom_order
+175,biso pilih kayu dewek?,custom_order
+176,lemari nak ditambah tempat gantungan baju,custom_order
+177,rak dinding ukuran khusus biso dak?,custom_order
+178,terimo pesanan custom dak?,custom_order
+179,bikin lemari sesuai ukuran dinding biso?,custom_order
+180,kalau desain sendiri biso dibuat dak?,custom_order
+181,nak custom meja makan ukuran panjang,custom_order
+182,biso buat lemari sudut kamar?,custom_order
+183,ukuran kitchen set biso disesuaikan dak?,custom_order
+184,bikin pintu gebyok sesuai desain dewek,custom_order
+185,nak pesen meja ukuran 2 meter,custom_order
+186,biso ubah model kursi dari katalog?,custom_order
+187,lemari custom sesuai tinggi kamar biso dak?,custom_order
+188,nak buat rak buku ukuran khusus,custom_order
+189,apo resep pempek ikan tenggiri?,out_of_scope
+190,cuaco di Muaro Jambi hari iko cak mano?,out_of_scope
+191,laptop lemot cara mengatasinyo gmn?,out_of_scope
+192,skor bola semalam brp?,out_of_scope
+193,tiket pesawat ke Jakarta brp?,out_of_scope
+194,cara bikin akun Instagram gmn?,out_of_scope
+195,wisata alam yang ado di Kerinci apo bae?,out_of_scope
+196,jadwal ujian kuliah kapan?,out_of_scope
+197,bumbu rendang apo bae?,out_of_scope
+198,besok hujan dak?,out_of_scope
+199,cara belajar bahasa Korea gmn?,out_of_scope
+200,siapo menang pertandingan bola?,out_of_scope
+201,harga tiket bioskop brp?,out_of_scope
+202,rekomendasi HP murah apo?,out_of_scope
+203,cara bikin website sederhana gmn?,out_of_scope
+204,film baru yang bagus apo?,out_of_scope
+205,jadwal kereta ke Palembang kapan?,out_of_scope
+206,cara masak nasi goreng cak mano?,out_of_scope
+207,dimano tempat beli sepatu?,out_of_scope
+208,berita bola terbaru apo?,out_of_scope
+209,meja belajar ukuran mungil masih tersedia?,tanya_produk
+210,ada pilihan meja belajar yang lebih kecil?,tanya_produk
+211,nomor WhatsApp bagian penjualan berapa?,tanya_produk
+212,pak nanang bisa dihubungi lewat WA dak?,tanya_produk
+213,lemari dua pintu masih ready?,tanya_produk
+214,boleh minta katalog barang lewat whatsapp?,tanya_produk
+215,dp paling rendah untuk mulai berapa?,sistem_tabung
+216,duit muka untuk mulai nyetor berapo?,sistem_tabung
+217,kalau telat nyetor satu bulan gmn?,sistem_tabung
+218,setoran tabungan minimal berapo?,sistem_tabung
+219,biso lunas sebelum waktunyo dak?,sistem_tabung
+220,"bulan iko belum biso bayar angsuran, cak mano?",sistem_tabung
+221,lemari bisa dibuat mentok plafon dak?,custom_order
+222,nak nambah laci di lemari pesanan,custom_order
+223,meja dari katalog ukurannyo biso diganti?,custom_order
+224,bahan kayu bisa pilih sendiri dak?,custom_order
+225,lemari nak dibuat banyak sekat dan laci,custom_order
+226,rak buku dibuat sesuai lebar dinding biso?,custom_order
+227,"laptop dak mau hidup, cara benerinnyo apo?",out_of_scope
+228,gimana cara servis hp yang layarnya rusak?,out_of_scope
+229,"printer tidak terdeteksi komputer, solusinya apa?",out_of_scope
+230,cara install ulang Windows di laptop?,out_of_scope
+231,"motor susah distarter, kenapa?",out_of_scope
+232,cara memperbaiki jaringan wifi yang putus-putus?,out_of_scope
+INT-233,dp paling rendah berapa?,sistem_tabung
+INT-234,dp plg rendah brp?,sistem_tabung
+INT-235,minimal dp buat mulai nabung berapa?,sistem_tabung
+INT-236,uang muka paling kecil berapa?,sistem_tabung
+INT-237,dp awalnya brp ya?,sistem_tabung
+INT-238,Toko ini jual pulsa Telkomsel atau paket internet dak?,out_of_scope
+INT-239,Bisa beli kuota internet di toko mebel ini?,out_of_scope
+INT-240,Ada jual aksesoris HP di sini?,out_of_scope
+INT-241	,Toko ini melayani pembelian token listrik?,out_of_scope
+INT-242,Bisa pesan makanan lewat toko ini?,out_of_scope
+INT-243,Kayu jati yang digunakan berasal dari daerah mana?,tanya_produk
+INT-244,Bahan mebelnya dikirim langsung dari Jepara atau dari Jambi?,tanya_produk
+INT-245,Kayu untuk pembuatan lemari berasal dari Jepara bukan?,tanya_produk
+INT-246,Berapa lama proses pembuatan pintu gebyok pesanan khusus?,custom_order
+INT-247,Kalau pesan pintu gebyok sesuai ukuran rumah berapa lama pengerjaannya?,custom_order
+INT-248	,Estimasi pengerjaan lemari custom sampai siap dipasang berapa lama?,custom_order
