@@ -18,7 +18,8 @@ def test_health_endpoint():
 def test_chat_out_of_scope_guardrail():
     payload = {
         "message": "Siapa presiden Indonesia saat ini?",
-        "history": []
+        "history": [],
+        "session_id": "test-api-001"
     }
     response = client.post("/api/v1/chat", json=payload)
     assert response.status_code == 200
@@ -31,7 +32,8 @@ def test_chat_out_of_scope_guardrail():
 def test_chat_sistem_tabung_inquiry():
     payload = {
         "message": "Bagaimana aturan sistem tabung kalau barang sudah jadi tapi tabungan belum lunas?",
-        "history": []
+        "history": [],
+        "session_id": "test-api-002"
     }
     response = client.post("/api/v1/chat", json=payload)
     assert response.status_code == 200
@@ -45,7 +47,8 @@ def test_chat_sistem_tabung_inquiry():
 def test_chat_custom_order_inquiry():
     payload = {
         "message": "Berapa lama estimasi pengerjaan lemari custom plafon dan bagaimana pemesanannya?",
-        "history": []
+        "history": [],
+        "session_id": "test-api-003"
     }
     response = client.post("/api/v1/chat", json=payload)
     assert response.status_code == 200
@@ -76,7 +79,8 @@ def test_chat_multi_turn_with_long_assistant_history():
         "history": [
             {"role": "user", "content": "Bahan kayu apa yang dipakai?"},
             {"role": "assistant", "content": "Kayu jati solid dari Jepara. " * 30}
-        ]
+        ],
+        "session_id": "test-api-004"
     }
     response = client.post("/api/v1/chat", json=payload)
     assert response.status_code == 200

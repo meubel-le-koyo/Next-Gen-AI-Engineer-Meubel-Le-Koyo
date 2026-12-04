@@ -36,7 +36,7 @@ class TestFase3IntentRouting:
         query = "Siapa presiden Indonesia saat ini?"
         assert guardrail_service.is_hard_out_of_scope(query) is True
 
-        req = ChatRequest(message=query, history=[])
+        req = ChatRequest(message=query, history=[], session_id="test-session-001")
         res = rag_service.process_chat(req)
         assert res.is_out_of_scope is True
         assert res.intent == "out_of_scope"
@@ -49,7 +49,7 @@ class TestFase3IntentRouting:
         assert intent == "sistem_tabung"
         assert conf >= settings.intent_confidence_threshold
 
-        req = ChatRequest(message=query, history=[])
+        req = ChatRequest(message=query, history=[], session_id="test-session-002")
         res = rag_service.process_chat(req)
         assert res.is_out_of_scope is False
         assert res.intent == "sistem_tabung"
@@ -60,7 +60,7 @@ class TestFase3IntentRouting:
         query = "Apakah melayani pintu gebyok ukir jati?"
         # Mock svm_classifier.predict to return low confidence
         with patch.object(svm_classifier, "predict", return_value=("tanya_produk", 0.30)):
-            req = ChatRequest(message=query, history=[])
+            req = ChatRequest(message=query, history=[], session_id="test-session-003")
             res = rag_service.process_chat(req)
             # Rule-based identifies gebyok as custom_order
             assert res.intent == "custom_order"
@@ -73,8 +73,8 @@ class TestFase3IntentRouting:
             "Jelaskan rumus fisika kuantum partikel gelombang.",
             "Berapa skor sepak bola liga inggris tadi malam?"
         ]
-        for q in queries:
-            req = ChatRequest(message=q, history=[])
+        for i, q in enumerate(queries):
+            req = ChatRequest(message=q, history=[], session_id=f"test-session-{100+i}")
             res = rag_service.process_chat(req)
             assert res.is_out_of_scope is True
             assert res.intent == "out_of_scope"

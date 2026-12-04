@@ -75,7 +75,11 @@ INT-122,Siapa yang mengelola pencatatan dana tabungan pelanggan mebel?,sistem_ta
 INT-152,Barang ready stok di toko apakah sudah selesai dipelitur atau masih mentah?,tanya_produk
 INT-060,Apa rekomendasi film bioskop genre horor indonesia yang sedang tayang minggu ini?,out_of_scope
 INT-010,Kalau saya mau bayar sisa tabungan sekaligus di awal bulan depan boleh?,sistem_tabung
+<<<<<<< HEAD
 INT-002,Berapa harga meja makan sultan kayu utuh tanpa resin untuk kolektor?,tanya_produk
+=======
+INT-002,Berapa harga meja makan sultan kayu utuh tanpa resin untuk kolektor?,custom_order
+>>>>>>> origin/stagging
 INT-017,Apakah ada stok lemari pakaian 3 pintu bahan kayu jati?,tanya_produk
 INT-133,Bagaimana cara mendaftar akun rekening saham di aplikasi bibit?,out_of_scope
 INT-043,Apakah harga barang sistem tabung lebih mahal daripada beli cash?,sistem_tabung
@@ -127,6 +131,7 @@ INT-018,Apakah melayani pengiriman sampai ke Muaro Jambi atau Bangko?,tanya_prod
 INT-134,Apakah bisa pesan pintu gebyok ukir jepara full ukiran untuk rumah baru?,custom_order
 INT-063,Apakah Pak Lik bisa datang ke rumah saya untuk mengukur lokasi custom kitchen set?,custom_order
 INT-054,Apakah dipan tempat tidur pengantin bisa dipesan ukuran no 1 180x200?,tanya_produk
+<<<<<<< HEAD
 129,hargo lemari jati berapo?,tanya_produk
 130,lemari pakaian model terbaru ado dak?,tanya_produk
 131,kontak toko biso dikasih?,tanya_produk
@@ -247,3 +252,5 @@ INT-245,Kayu untuk pembuatan lemari berasal dari Jepara bukan?,tanya_produk
 INT-246,Berapa lama proses pembuatan pintu gebyok pesanan khusus?,custom_order
 INT-247,Kalau pesan pintu gebyok sesuai ukuran rumah berapa lama pengerjaannya?,custom_order
 INT-248	,Estimasi pengerjaan lemari custom sampai siap dipasang berapa lama?,custom_order
+=======
+>>>>>>> origin/stagging

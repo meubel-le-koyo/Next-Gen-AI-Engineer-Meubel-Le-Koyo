@@ -29,8 +29,15 @@ from sklearn.metrics import (
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "raw"
+<<<<<<< HEAD
 MODELS_DIR = Path(__file__).parent.parent / "models" / "audit"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
+=======
+MODELS_DIR = Path(__file__).parent.parent / "models"
+REPORTS_DIR = Path(__file__).parent.parent / "reports"
+MODELS_DIR.mkdir(exist_ok=True)
+REPORTS_DIR.mkdir(exist_ok=True)
+>>>>>>> origin/stagging
 
 INTENT_CLASSES = [
     "tanya_produk",
@@ -41,6 +48,7 @@ INTENT_CLASSES = [
 
 
 def load_data():
+<<<<<<< HEAD
     """Load and validate train and test datasets."""
 
     train_df = pd.read_csv(DATA_DIR / "intent_train.csv")
@@ -82,6 +90,25 @@ def load_data():
         test_df["text"].values,
         test_df["intent"].values
     )
+=======
+    """Load official intent classification dataset (DS upstream split)."""
+    train_df = pd.read_csv(DATA_DIR / "intent_train.csv")
+    test_df = pd.read_csv(DATA_DIR / "intent_test.csv")
+
+    print(f"Dataset loaded from official DS split: {len(train_df)} train, {len(test_df)} test")
+    print(f"Class distribution (train): {train_df['intent'].value_counts().to_dict()}")
+    print(f"Class distribution (test): {test_df['intent'].value_counts().to_dict()}")
+
+    # Verify leakage
+    train_texts = set(train_df['text'].str.lower().str.strip())
+    test_texts = set(test_df['text'].str.lower().str.strip())
+    overlap = train_texts & test_texts
+    if overlap:
+        raise ValueError(f"Data leakage detected: {len(overlap)} texts in both train and test!")
+
+    return (train_df['text'].values, train_df['intent'].values,
+            test_df['text'].values, test_df['intent'].values)
+>>>>>>> origin/stagging
 
 
 def train_and_eval(
@@ -448,6 +475,7 @@ def main():
         )
     }
 
+<<<<<<< HEAD
     report_path = MODELS_DIR / "evaluation_report.json"
 
     with open(report_path, "w", encoding="utf-8") as file:
@@ -461,6 +489,14 @@ def main():
     print(f"Saved evaluation report: {report_path}")
 
     print("\n" + "=" * 60)
+=======
+    report_path = REPORTS_DIR / "evaluation_report.json"
+    with open(report_path, 'w') as f:
+        json.dump(eval_report, f, indent=2)
+
+    print(f"✓ Saved evaluation report: {report_path}")
+    print("\n" + "="*60)
+>>>>>>> origin/stagging
     print("Training complete!")
 
 

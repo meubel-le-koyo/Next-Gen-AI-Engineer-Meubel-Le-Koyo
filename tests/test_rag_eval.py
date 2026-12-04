@@ -112,7 +112,7 @@ def test_sla_latency_and_accuracy_20_questions():
     total_questions = len(GROUND_TRUTH_20_FAQ)
 
     for item in GROUND_TRUTH_20_FAQ:
-        res = client.post("/api/v1/chat", json={"message": item["q"], "history": []})
+        res = client.post("/api/v1/chat", json={"message": item["q"], "history": [], "session_id": "sla-test-01"})
         assert res.status_code == 200
         data = res.json()
 
@@ -138,7 +138,7 @@ def test_guardrail_10_out_of_scope_questions():
     total_tests = len(OUT_OF_SCOPE_10_TESTS)
 
     for q in OUT_OF_SCOPE_10_TESTS:
-        res = client.post("/api/v1/chat", json={"message": q, "history": []})
+        res = client.post("/api/v1/chat", json={"message": q, "history": [], "session_id": "guardrail-test-02"})
         assert res.status_code == 200
         data = res.json()
 
