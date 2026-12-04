@@ -75,7 +75,11 @@ INT-122,Siapa yang mengelola pencatatan dana tabungan pelanggan mebel?,sistem_ta
 INT-152,Barang ready stok di toko apakah sudah selesai dipelitur atau masih mentah?,tanya_produk
 INT-060,Apa rekomendasi film bioskop genre horor indonesia yang sedang tayang minggu ini?,out_of_scope
 INT-010,Kalau saya mau bayar sisa tabungan sekaligus di awal bulan depan boleh?,sistem_tabung
+<<<<<<< HEAD
+INT-002,Berapa harga meja makan sultan kayu utuh tanpa resin untuk kolektor?,tanya_produk
+=======
 INT-002,Berapa harga meja makan sultan kayu utuh tanpa resin untuk kolektor?,custom_order
+>>>>>>> origin/stagging
 INT-017,Apakah ada stok lemari pakaian 3 pintu bahan kayu jati?,tanya_produk
 INT-133,Bagaimana cara mendaftar akun rekening saham di aplikasi bibit?,out_of_scope
 INT-043,Apakah harga barang sistem tabung lebih mahal daripada beli cash?,sistem_tabung
@@ -127,3 +131,126 @@ INT-018,Apakah melayani pengiriman sampai ke Muaro Jambi atau Bangko?,tanya_prod
 INT-134,Apakah bisa pesan pintu gebyok ukir jepara full ukiran untuk rumah baru?,custom_order
 INT-063,Apakah Pak Lik bisa datang ke rumah saya untuk mengukur lokasi custom kitchen set?,custom_order
 INT-054,Apakah dipan tempat tidur pengantin bisa dipesan ukuran no 1 180x200?,tanya_produk
+<<<<<<< HEAD
+129,hargo lemari jati berapo?,tanya_produk
+130,lemari pakaian model terbaru ado dak?,tanya_produk
+131,kontak toko biso dikasih?,tanya_produk
+132,"pak, meja makan hargonyo brp?",tanya_produk
+133,kursi tamu ado model lain dak?,tanya_produk
+134,biso minta foto barangnyo?,tanya_produk
+135,lemari jati msh ado dak?,tanya_produk
+136,brp hargo bufet tv?,tanya_produk
+137,toko bukak jam brp?,tanya_produk
+138,meja makan bahannyo kayu apo?,tanya_produk
+139,meja iko ukurannyo brp?,tanya_produk
+140,ada stok kursi jati gk?,tanya_produk
+141,"pak, katalog nyo biso dikirim ke wa dak?",tanya_produk
+142,hargo meja makan brp ya?,tanya_produk
+143,lemari 3 pintu ado dak?,tanya_produk
+144,brp hrga kursi tamu?,tanya_produk
+145,bisa liat foto lemari yg ini?,tanya_produk
+146,barangnyo ready stok dak?,tanya_produk
+147,lokasi toko dimano?,tanya_produk
+148,"pak, hargo dipan brp?",tanya_produk
+149,"pak, angsuran per bulan biso dak?",sistem_tabung
+150,"pak, sistem angsurannyo cak mano?",sistem_tabung
+151,klo nak nyicil gmn caronyo?,sistem_tabung
+152,berapa uang muka untuk mulai menabung?,sistem_tabung
+153,minimal setor pertama berapo?,sistem_tabung
+154,dp nyo minimal berapo persen?,sistem_tabung
+155,setor tabungan tiap minggu biso dak?,sistem_tabung
+156,kalau pembayaran tertunda gmn pak?,sistem_tabung
+157,klo nak lunasin lebih awal bs?,sistem_tabung
+158,setoran bulanan brp?,sistem_tabung
+159,biso bayar lebih dari setoran dak?,sistem_tabung
+160,kalau dak biso bayar bulan iko gmn?,sistem_tabung
+161,dp biso dicicil dak?,sistem_tabung
+162,tabungan iko berapo lamo?,sistem_tabung
+163,duit tabungan biso diambil balik dak?,sistem_tabung
+164,nyicilnyo mulai kapan?,sistem_tabung
+165,klo telat setor kena denda dak?,sistem_tabung
+166,biso setor lewat transfer dak?,sistem_tabung
+167,blm lunas tapi nak ambil barang biso dak?,sistem_tabung
+168,cara ikut sistem tabung cak mano?,sistem_tabung
+169,biso bikin lemari ukuran dewek dak?,custom_order
+170,nak buat meja sesuai ukuran kamar,custom_order
+171,kitchen set biso dibuat sesuai ukuran rumah?,custom_order
+172,desainnyo biso dari aku dewek dak?,custom_order
+173,nak buat lemari mepet dinding kamar,custom_order
+174,meja belajar biso dibuat lebih panjang?,custom_order
+175,biso pilih kayu dewek?,custom_order
+176,lemari nak ditambah tempat gantungan baju,custom_order
+177,rak dinding ukuran khusus biso dak?,custom_order
+178,terimo pesanan custom dak?,custom_order
+179,bikin lemari sesuai ukuran dinding biso?,custom_order
+180,kalau desain sendiri biso dibuat dak?,custom_order
+181,nak custom meja makan ukuran panjang,custom_order
+182,biso buat lemari sudut kamar?,custom_order
+183,ukuran kitchen set biso disesuaikan dak?,custom_order
+184,bikin pintu gebyok sesuai desain dewek,custom_order
+185,nak pesen meja ukuran 2 meter,custom_order
+186,biso ubah model kursi dari katalog?,custom_order
+187,lemari custom sesuai tinggi kamar biso dak?,custom_order
+188,nak buat rak buku ukuran khusus,custom_order
+189,apo resep pempek ikan tenggiri?,out_of_scope
+190,cuaco di Muaro Jambi hari iko cak mano?,out_of_scope
+191,laptop lemot cara mengatasinyo gmn?,out_of_scope
+192,skor bola semalam brp?,out_of_scope
+193,tiket pesawat ke Jakarta brp?,out_of_scope
+194,cara bikin akun Instagram gmn?,out_of_scope
+195,wisata alam yang ado di Kerinci apo bae?,out_of_scope
+196,jadwal ujian kuliah kapan?,out_of_scope
+197,bumbu rendang apo bae?,out_of_scope
+198,besok hujan dak?,out_of_scope
+199,cara belajar bahasa Korea gmn?,out_of_scope
+200,siapo menang pertandingan bola?,out_of_scope
+201,harga tiket bioskop brp?,out_of_scope
+202,rekomendasi HP murah apo?,out_of_scope
+203,cara bikin website sederhana gmn?,out_of_scope
+204,film baru yang bagus apo?,out_of_scope
+205,jadwal kereta ke Palembang kapan?,out_of_scope
+206,cara masak nasi goreng cak mano?,out_of_scope
+207,dimano tempat beli sepatu?,out_of_scope
+208,berita bola terbaru apo?,out_of_scope
+209,meja belajar ukuran mungil masih tersedia?,tanya_produk
+210,ada pilihan meja belajar yang lebih kecil?,tanya_produk
+211,nomor WhatsApp bagian penjualan berapa?,tanya_produk
+212,pak nanang bisa dihubungi lewat WA dak?,tanya_produk
+213,lemari dua pintu masih ready?,tanya_produk
+214,boleh minta katalog barang lewat whatsapp?,tanya_produk
+215,dp paling rendah untuk mulai berapa?,sistem_tabung
+216,duit muka untuk mulai nyetor berapo?,sistem_tabung
+217,kalau telat nyetor satu bulan gmn?,sistem_tabung
+218,setoran tabungan minimal berapo?,sistem_tabung
+219,biso lunas sebelum waktunyo dak?,sistem_tabung
+220,"bulan iko belum biso bayar angsuran, cak mano?",sistem_tabung
+221,lemari bisa dibuat mentok plafon dak?,custom_order
+222,nak nambah laci di lemari pesanan,custom_order
+223,meja dari katalog ukurannyo biso diganti?,custom_order
+224,bahan kayu bisa pilih sendiri dak?,custom_order
+225,lemari nak dibuat banyak sekat dan laci,custom_order
+226,rak buku dibuat sesuai lebar dinding biso?,custom_order
+227,"laptop dak mau hidup, cara benerinnyo apo?",out_of_scope
+228,gimana cara servis hp yang layarnya rusak?,out_of_scope
+229,"printer tidak terdeteksi komputer, solusinya apa?",out_of_scope
+230,cara install ulang Windows di laptop?,out_of_scope
+231,"motor susah distarter, kenapa?",out_of_scope
+232,cara memperbaiki jaringan wifi yang putus-putus?,out_of_scope
+INT-233,dp paling rendah berapa?,sistem_tabung
+INT-234,dp plg rendah brp?,sistem_tabung
+INT-235,minimal dp buat mulai nabung berapa?,sistem_tabung
+INT-236,uang muka paling kecil berapa?,sistem_tabung
+INT-237,dp awalnya brp ya?,sistem_tabung
+INT-238,Toko ini jual pulsa Telkomsel atau paket internet dak?,out_of_scope
+INT-239,Bisa beli kuota internet di toko mebel ini?,out_of_scope
+INT-240,Ada jual aksesoris HP di sini?,out_of_scope
+INT-241	,Toko ini melayani pembelian token listrik?,out_of_scope
+INT-242,Bisa pesan makanan lewat toko ini?,out_of_scope
+INT-243,Kayu jati yang digunakan berasal dari daerah mana?,tanya_produk
+INT-244,Bahan mebelnya dikirim langsung dari Jepara atau dari Jambi?,tanya_produk
+INT-245,Kayu untuk pembuatan lemari berasal dari Jepara bukan?,tanya_produk
+INT-246,Berapa lama proses pembuatan pintu gebyok pesanan khusus?,custom_order
+INT-247,Kalau pesan pintu gebyok sesuai ukuran rumah berapa lama pengerjaannya?,custom_order
+INT-248	,Estimasi pengerjaan lemari custom sampai siap dipasang berapa lama?,custom_order
+=======
+>>>>>>> origin/stagging

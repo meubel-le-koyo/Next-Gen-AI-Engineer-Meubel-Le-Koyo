@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     chroma_persist_dir: str = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "chroma_db")
     collection_name: str = "meubel_faq_kb"
     embedding_model: str = "models/embedding-001"
-    similarity_top_k: int = 3
+    similarity_top_k: int = 5
     similarity_threshold: float = 0.35
 
     # Business Contacts
