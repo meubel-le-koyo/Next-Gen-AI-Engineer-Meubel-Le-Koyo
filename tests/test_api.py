@@ -116,7 +116,8 @@ def test_rate_limit_returns_429_when_key_configured():
 def test_chat_caching_performance():
     payload = {
         "message": "Apakah kayu yang digunakan asli jati Jepara?",
-        "history": []
+        "history": [],
+        "session_id": "test-api-005"
     }
     # First call
     res1 = client.post("/api/v1/chat", json=payload)

@@ -29,7 +29,7 @@ def test_price_query_rejects_unrelated_sources(monkeypatch):
 
     response = client.post(
         "/api/v1/chat",
-        json={"message": "Berapa harga lemari kayu jati?", "history": []},
+        json={"message": "Berapa harga lemari kayu jati?", "history": [], "session_id": "price-gate-01"},
     )
 
     assert response.status_code == 200
@@ -53,7 +53,7 @@ def test_price_query_uses_relevant_price_source(monkeypatch):
 
     response = client.post(
         "/api/v1/chat",
-        json={"message": "Berapa harga lemari kayu jati?", "history": []},
+        json={"message": "Berapa harga lemari kayu jati?", "history": [], "session_id": "price-gate-01"},
     )
 
     assert response.status_code == 200

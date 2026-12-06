@@ -132,6 +132,7 @@ class TestFase3GeminiResilienceAndFallbacks:
         """Primary timeout should trigger fallback model."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc._client = MagicMock()
         svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_primary = MagicMock()
@@ -147,9 +148,12 @@ class TestFase3GeminiResilienceAndFallbacks:
                 return mock_primary
             return mock_fallback
 
-        with patch("google.generativeai.GenerativeModel", side_effect=get_model):
-            result = svc.generate_chat_response("Pertanyaan user", mock_sources)
-            assert result == "Jawaban dari fallback model Gemini 1.5 Pro."
+        svc._client.models.generate_content.side_effect = lambda model, **kwargs: (
+            mock_primary.generate_content(**kwargs) if model == svc.model_name
+            else mock_fallback.generate_content(**kwargs)
+        )
+        result = svc.generate_chat_response("Pertanyaan user", mock_sources)
+        assert result == "Jawaban dari fallback model Gemini 1.5 Pro."
 
     def test_fallback_level_2_groq_when_configured(self, mock_sources):
         """When GROQ_API_KEY is configured, Groq takes precedence as Level 2 fallback."""
@@ -160,8 +164,9 @@ class TestFase3GeminiResilienceAndFallbacks:
         mock_primary = MagicMock()
         mock_primary.generate_content.side_effect = DeadlineExceeded("Primary Gemini timeout")
 
-        with patch("google.generativeai.GenerativeModel", return_value=mock_primary), \
-             patch.object(svc, "_call_groq", return_value="Jawaban dari Groq Llama 3.3 70B."):
+        svc._client = MagicMock()
+        svc._client.models.generate_content.side_effect = mock_primary.generate_content
+        with patch.object(svc, "_call_groq", return_value="Jawaban dari Groq Llama 3.3 70B."):
             result = svc.generate_chat_response("Pertanyaan user", mock_sources)
             assert result == "Jawaban dari Groq Llama 3.3 70B."
 
@@ -169,38 +174,41 @@ class TestFase3GeminiResilienceAndFallbacks:
         """ResourceExhausted (HTTP 429 rate limit / quota) should fall back to Level 3 FAQ synthesis."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc._client = MagicMock()
         svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_model = MagicMock()
         mock_model.generate_content.side_effect = ResourceExhausted("429 Resource has been exhausted (quota limit)")
 
-        with patch("google.generativeai.GenerativeModel", return_value=mock_model):
-            result = svc.generate_chat_response("Pertanyaan user", mock_sources)
-            assert "Berdasarkan informasi database kami tentang Bahan Baku & Asal Kayu:" in result
-            assert "kayu jati dan mahoni pilihan dari Jepara" in result
+        svc._client.models.generate_content.side_effect = mock_model.generate_content
+        result = svc.generate_chat_response("Pertanyaan user", mock_sources)
+        assert "Berdasarkan informasi database kami tentang Bahan Baku & Asal Kayu:" in result
+        assert "kayu jati dan mahoni pilihan dari Jepara" in result
 
     def test_fallback_level_3_on_both_models_deadline_timeout(self, mock_sources):
         """When both primary and secondary models time out, gracefully degrade to Level 3 synthesis."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc._client = MagicMock()
         svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_model = MagicMock()
         mock_model.generate_content.side_effect = DeadlineExceeded("504 Deadline Exceeded")
 
-        with patch("google.generativeai.GenerativeModel", return_value=mock_model):
-            result = svc.generate_chat_response("Pertanyaan user", mock_sources)
-            assert "Berdasarkan informasi database kami tentang" in result
+        svc._client.models.generate_content.side_effect = mock_model.generate_content
+        result = svc.generate_chat_response("Pertanyaan user", mock_sources)
+        assert "Berdasarkan informasi database kami tentang" in result
 
     def test_fallback_rate_limit_response_when_no_sources(self):
         """When LLM fails and no sources retrieved, returns polite rate limit fallback."""
         svc = GeminiService()
         svc._client_initialized = True
+        svc._client = MagicMock()
         svc.groq_api_key = ""  # isolate Gemini fallback model test
 
         mock_model = MagicMock()
         mock_model.generate_content.side_effect = Exception("API completely down")
 
-        with patch("google.generativeai.GenerativeModel", return_value=mock_model):
-            result = svc.generate_chat_response("Pertanyaan user", retrieved_sources=[])
-            assert result == FALLBACK_RATE_LIMIT_RESPONSE
+        svc._client.models.generate_content.side_effect = mock_model.generate_content
+        result = svc.generate_chat_response("Pertanyaan user", retrieved_sources=[])
+        assert result == FALLBACK_RATE_LIMIT_RESPONSE

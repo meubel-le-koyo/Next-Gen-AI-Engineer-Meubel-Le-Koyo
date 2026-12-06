@@ -18,13 +18,17 @@ class Settings(BaseSettings):
     gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
     gemini_model: str = "gemini-flash-lite-latest"
     gemini_fallback_model: str = "gemini-3.5-flash-lite"
-    gemini_timeout_seconds: float = 10.0
-    gemini_fallback_timeout_seconds: float = 8.0
+    gemini_timeout_seconds: float = 2.5
+    gemini_fallback_timeout_seconds: float = 1.0
 
     # Groq LLM (Level 2 Secondary Fallback)
     groq_api_key: str = Field(default="", validation_alias="GROQ_API_KEY")
     groq_model: str = "openai/gpt-oss-120b"
-    groq_timeout_seconds: float = 10.0
+    groq_timeout_seconds: float = 1.0
+
+    # Total budget for the whole LLM fallback chain. Must stay below the
+    # 5000 ms API SLA once retrieval time is added.
+    llm_total_budget_seconds: float = 4.0
 
     # Intent Classifier & Routing
     intent_model_type: str = "svm"
@@ -36,6 +40,12 @@ class Settings(BaseSettings):
     embedding_model: str = "models/embedding-001"
     similarity_top_k: int = 5
     similarity_threshold: float = 0.35
+
+    # Product recommendations
+    neon_database_url: str = Field(default="", validation_alias="NEON_DATABASE_URL")
+    product_query_timeout_seconds: float = Field(default=2.5, validation_alias="PRODUCT_QUERY_TIMEOUT_SECONDS")
+    product_cache_ttl_seconds: int = Field(default=60, validation_alias="PRODUCT_CACHE_TTL_SECONDS")
+    product_recommendation_limit: int = Field(default=3, validation_alias="PRODUCT_RECOMMENDATION_LIMIT")
 
     # Business Contacts
     owner_whatsapp_number: str = "6281234567890"

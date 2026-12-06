@@ -22,7 +22,7 @@ class GuardrailService:
         r'\b(pidato|puisi|skripsi|tugas\s*sekolah|pr|matematika|fisika|kuantum|biologi)\b',
         r'\b(catur|game|mobile\s*legends|ff|free\s*fire|pubg)\b',
         r'\b(saham|crypto|bitcoin|investasi\s*bodong|pinjol)\b',
-        r'\b(obat|sakit|dokter|penyakit|resep\s*obat)\b'
+        r'\b(obat|sakit|dokter|penyakit|resep\s*obat)\b',
         r'\b(wisata|tempat\s*wisata|rekreasi|liburan|hotel|penginapan|destinasi|objek\s*wisata)\b',
     ]
 
@@ -40,7 +40,7 @@ class GuardrailService:
 
     PRODUCT_PATTERNS = [
         r'\b(produk|katalog|kayu\s*jati|mahoni|lemari|kursi|meja|dipan|tempat\s*tidur|tolet|rias)\b',
-        r'\b(kamar\s*set|pintu\s*3|pintu\s*4|bongkar\s*pasang|knock\s*down)\b'
+        r'\b(kamar\s*set|pintu\s*3|pintu\s*4|bongkar\s*pasang|knock\s*down)\b',
         r'\b(stok|ready|harga|ongkir|ongkos\s*kirim|antar|pengiriman|jambi|jepara|garansi|finishing)\b',
     ]
 

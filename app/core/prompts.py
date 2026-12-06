@@ -127,7 +127,7 @@ INTENT_GUIDELINES = {
 
     "sistem_tabung": (
         "PANDUAN INTENT (SISTEM TABUNG):\n"
-        "- Jelaskan bahwa sistem tabung tidak menggunakan bunga dan denda.\n"
+        "- Jelaskan bahwa sistem tabung TANPA BUNGA dan denda.\n"
         "- Setelah setoran awal masuk, barang mulai dibuatkan oleh pengrajin di Jepara.\n"
         "- Jika barang sudah jadi tetapi tabungan belum lunas dan ada pembeli tunai, "
         "unit dapat dialihkan kepada pembeli tunai.\n"
@@ -169,7 +169,8 @@ INTENT_FEW_SHOTS = {
                 "di lantai dua dengan tangga sempit, Meubel Le' Koyo dapat "
                 "menggunakan sistem knock-down atau bongkar-pasang. "
                 "Dengan sistem ini, komponen lemari dapat dibawa secara terpisah "
-                "dan dirakit kembali."
+                "dan dirakit kembali. Kayu dan pengerjaan mengikuti informasi "
+                "resmi Meubel Le' Koyo dari Jepara."
             )
         }
     ],
@@ -272,7 +273,7 @@ def format_rag_prompt(
         fs = few_shots[0]
 
         prompt_parts.append(
-            "\nCONTOH GAYA MENJAWAB "
+            "\nCONTOH GAYA MENJAWAB (FEW-SHOT) "
             "(HANYA SEBAGAI CONTOH GAYA, BUKAN SUMBER FAKTA):\n"
             f"Pelanggan: {fs['user']}\n"
             f"Jawaban: {fs['assistant']}"

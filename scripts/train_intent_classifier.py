@@ -29,15 +29,10 @@ from sklearn.metrics import (
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "raw"
-<<<<<<< HEAD
-MODELS_DIR = Path(__file__).parent.parent / "models" / "audit"
-MODELS_DIR.mkdir(parents=True, exist_ok=True)
-=======
 MODELS_DIR = Path(__file__).parent.parent / "models"
 REPORTS_DIR = Path(__file__).parent.parent / "reports"
-MODELS_DIR.mkdir(exist_ok=True)
-REPORTS_DIR.mkdir(exist_ok=True)
->>>>>>> origin/stagging
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 INTENT_CLASSES = [
     "tanya_produk",
@@ -48,67 +43,27 @@ INTENT_CLASSES = [
 
 
 def load_data():
-<<<<<<< HEAD
-    """Load and validate train and test datasets."""
-
+    """Load and validate official 128/32 train/test split."""
     train_df = pd.read_csv(DATA_DIR / "intent_train.csv")
     test_df = pd.read_csv(DATA_DIR / "intent_test.csv")
 
     required_columns = {"text", "intent"}
-
-    for name, df in [
-        ("intent_train.csv", train_df),
-        ("intent_test.csv", test_df)
-    ]:
+    for name, df in (("intent_train.csv", train_df), ("intent_test.csv", test_df)):
         missing = required_columns - set(df.columns)
-
         if missing:
             raise ValueError(f"{name} missing columns: {missing}")
 
-    overlap = set(train_df["text"]) & set(test_df["text"])
-
-    if overlap:
-        raise ValueError(
-            f"Data leakage detected: {len(overlap)} overlapping texts"
-        )
-
-    print(f"Dataset loaded: {len(train_df)} train, {len(test_df)} test")
-
-    print(
-        "Class distribution (train):",
-        train_df["intent"].value_counts().to_dict()
-    )
-
-    print(
-        "Class distribution (test):",
-        test_df["intent"].value_counts().to_dict()
-    )
-
-    return (
-        train_df["text"].values,
-        train_df["intent"].values,
-        test_df["text"].values,
-        test_df["intent"].values
-    )
-=======
-    """Load official intent classification dataset (DS upstream split)."""
-    train_df = pd.read_csv(DATA_DIR / "intent_train.csv")
-    test_df = pd.read_csv(DATA_DIR / "intent_test.csv")
-
-    print(f"Dataset loaded from official DS split: {len(train_df)} train, {len(test_df)} test")
-    print(f"Class distribution (train): {train_df['intent'].value_counts().to_dict()}")
-    print(f"Class distribution (test): {test_df['intent'].value_counts().to_dict()}")
-
-    # Verify leakage
-    train_texts = set(train_df['text'].str.lower().str.strip())
-    test_texts = set(test_df['text'].str.lower().str.strip())
+    train_texts = set(train_df["text"].str.lower().str.strip())
+    test_texts = set(test_df["text"].str.lower().str.strip())
     overlap = train_texts & test_texts
     if overlap:
-        raise ValueError(f"Data leakage detected: {len(overlap)} texts in both train and test!")
+        raise ValueError(f"Data leakage detected: {len(overlap)} texts in both train and test")
 
-    return (train_df['text'].values, train_df['intent'].values,
-            test_df['text'].values, test_df['intent'].values)
->>>>>>> origin/stagging
+    print(f"Dataset loaded: {len(train_df)} train, {len(test_df)} test")
+    print(f"Class distribution (train): {train_df['intent'].value_counts().to_dict()}")
+    print(f"Class distribution (test): {test_df['intent'].value_counts().to_dict()}")
+    return (train_df["text"].values, train_df["intent"].values,
+            test_df["text"].values, test_df["intent"].values)
 
 
 def train_and_eval(
@@ -357,7 +312,7 @@ def main():
         vec_svm
     )
 
-        # Jambi language tests
+    # Jambi language tests
     jambi_tests = [
         ("hargo meja makan brp ya", "tanya_produk"),
         ("nak tanyo hargo lemari jati", "tanya_produk"),
@@ -432,6 +387,10 @@ def main():
         f"(F1-Weighted: {results_all[best_idx]['f1_weighted']:.4f})"
     )
 
+    # Save Logistic Regression artifacts every run; runtime loader depends on these paths.
+    joblib.dump(vec_lr, MODELS_DIR / "tfidf_vectorizer_logistic_regression.pkl")
+    joblib.dump(model_lr, MODELS_DIR / "intent_model_logistic_regression.pkl")
+
     # Save best model and vectorizer
     if best_idx == 0:
         joblib.dump(
@@ -475,28 +434,12 @@ def main():
         )
     }
 
-<<<<<<< HEAD
-    report_path = MODELS_DIR / "evaluation_report.json"
-
+    report_path = REPORTS_DIR / "evaluation_report.json"
     with open(report_path, "w", encoding="utf-8") as file:
-        json.dump(
-            eval_report,
-            file,
-            indent=2,
-            ensure_ascii=False
-        )
+        json.dump(eval_report, file, indent=2, ensure_ascii=False)
 
     print(f"Saved evaluation report: {report_path}")
-
     print("\n" + "=" * 60)
-=======
-    report_path = REPORTS_DIR / "evaluation_report.json"
-    with open(report_path, 'w') as f:
-        json.dump(eval_report, f, indent=2)
-
-    print(f"✓ Saved evaluation report: {report_path}")
-    print("\n" + "="*60)
->>>>>>> origin/stagging
     print("Training complete!")
 
 
