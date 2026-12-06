@@ -514,7 +514,7 @@ class RAGService:
                 else:
                     reply_parts.append(
                         f"{config['label'].capitalize()}: "
-                        "nominal harga pastinya belum tersedia "
+                        "untuk produk ini, belum menemukan harga pasti "
                         "di FAQ kami. Harga dapat dikonfirmasi "
                         "langsung kepada Pak Nanang Suryadi."
                     )

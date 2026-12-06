@@ -1,75 +1,75 @@
 {
-  "timestamp": "2026-12-03T20:22:09.907886",
+  "timestamp": "2026-12-06T12:17:49.091505",
   "best_model": "SVM (LinearSVC, char 2-5 n-grams)",
   "models": [
     {
       "model": "Logistic Regression",
-      "accuracy": 0.8125,
-      "f1_macro": 0.8201680672268906,
-      "f1_weighted": 0.8201680672268906,
+      "accuracy": 0.90625,
+      "f1_macro": 0.9036239495798319,
+      "f1_weighted": 0.9036239495798319,
       "per_class": {
         "tanya_produk": {
-          "precision": 0.6,
-          "recall": 0.75,
-          "f1": 0.6666666666666666,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
           "support": 8
         },
         "sistem_tabung": {
           "precision": 1.0,
-          "recall": 0.875,
-          "f1": 0.9333333333333333,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
           "support": 8
         },
         "custom_order": {
-          "precision": 0.7777777777777778,
-          "recall": 0.875,
-          "f1": 0.8235294117647058,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
           "support": 8
         },
         "out_of_scope": {
-          "precision": 1.0,
-          "recall": 0.75,
-          "f1": 0.8571428571428571,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
           "support": 8
         }
       },
       "confusion_matrix": [
         [
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
           6,
           0,
-          2,
+          1
+        ],
+        [
+          0,
+          0,
+          8,
           0
         ],
         [
-          1,
-          7,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          7,
-          0
-        ],
-        [
-          2,
           0,
           0,
-          6
+          0,
+          8
         ]
       ]
     },
     {
       "model": "SVM (LinearSVC, char 2-5 n-grams)",
-      "accuracy": 0.90625,
-      "f1_macro": 0.9081453634085213,
-      "f1_weighted": 0.9081453634085213,
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "f1_weighted": 1.0,
       "per_class": {
         "tanya_produk": {
-          "precision": 0.7272727272727273,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.8421052631578947,
+          "f1": 1.0,
           "support": 8
         },
         "sistem_tabung": {
@@ -80,14 +80,14 @@
         },
         "custom_order": {
           "precision": 1.0,
-          "recall": 0.875,
-          "f1": 0.9333333333333333,
+          "recall": 1.0,
+          "f1": 1.0,
           "support": 8
         },
         "out_of_scope": {
           "precision": 1.0,
-          "recall": 0.75,
-          "f1": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 1.0,
           "support": 8
         }
       },
@@ -105,37 +105,149 @@
           0
         ],
         [
-          1,
           0,
-          7,
+          0,
+          8,
           0
         ],
         [
-          2,
           0,
           0,
-          6
+          0,
+          8
         ]
       ],
-      "error_analysis": [
-        {
-          "text": "Bisa pinjam uang tunai atau gadai BPKB motor di sini tidak mas?",
-          "expected": "out_of_scope",
-          "predicted": "tanya_produk"
-        },
-        {
-          "text": "Apakah toko mebel ini menjual pulsa kuota internet telkomsel?",
-          "expected": "out_of_scope",
-          "predicted": "tanya_produk"
-        },
-        {
-          "text": "Berapa lama pengerjaan pintu gebyok jati sampai siap dipasang di lokasi?",
-          "expected": "custom_order",
-          "predicted": "tanya_produk"
-        }
-      ],
-      "error_count": 3
+      "error_analysis": [],
+      "error_count": 0
     }
   ],
-  "recommendation": "Use SVM (LinearSVC, char 2-5 n-grams) for production. F1-weighted: 0.9081"
+  "custom_tests": {
+    "informal_indonesian": [
+      {
+        "text": "nomor wa pak nanang",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "mau tanya harga",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "bisa nyicil nggak",
+        "expected": "sistem_tabung",
+        "predicted": "sistem_tabung",
+        "status": "OK"
+      },
+      {
+        "text": "bikin lemari sesuai ukuran",
+        "expected": "custom_order",
+        "predicted": "custom_order",
+        "status": "OK"
+      },
+      {
+        "text": "meja sultan 5 meter harganya brp?",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      }
+    ],
+    "typo_abbreviation": [
+      {
+        "text": "brp hrga lemari jati",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "no wa pak nanang brp",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "bsa nyicil ga",
+        "expected": "sistem_tabung",
+        "predicted": "sistem_tabung",
+        "status": "OK"
+      },
+      {
+        "text": "bkin lemari sesuai ukurn",
+        "expected": "custom_order",
+        "predicted": "custom_order",
+        "status": "OK"
+      },
+      {
+        "text": "lemari jati msh ad ga",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "dp plg rendah brp",
+        "expected": "sistem_tabung",
+        "predicted": "sistem_tabung",
+        "status": "OK"
+      },
+      {
+        "text": "bsa bkin meja ukuran sndri",
+        "expected": "custom_order",
+        "predicted": "custom_order",
+        "status": "OK"
+      }
+    ],
+    "jambi_language": [
+      {
+        "text": "hargo meja makan brp ya",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "nak tanyo hargo lemari jati",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "biso nyicil dak?",
+        "expected": "sistem_tabung",
+        "predicted": "sistem_tabung",
+        "status": "OK"
+      },
+      {
+        "text": "dak biso bayar lunas, biso nyicil?",
+        "expected": "sistem_tabung",
+        "predicted": "sistem_tabung",
+        "status": "OK"
+      },
+      {
+        "text": "nak buat lemari sesuai ukuran kamar",
+        "expected": "custom_order",
+        "predicted": "custom_order",
+        "status": "OK"
+      },
+      {
+        "text": "biso buat meja sesuai ukuran dewek?",
+        "expected": "custom_order",
+        "predicted": "custom_order",
+        "status": "OK"
+      },
+      {
+        "text": "nomor wa pak nanang berapo?",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      },
+      {
+        "text": "lemari jati ado dak?",
+        "expected": "tanya_produk",
+        "predicted": "tanya_produk",
+        "status": "OK"
+      }
+    ]
+  },
+  "recommendation": "Use SVM (LinearSVC, char 2-5 n-grams) for production. F1-weighted: 1.0000"
 }

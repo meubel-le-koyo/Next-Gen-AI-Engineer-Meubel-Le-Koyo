@@ -18,13 +18,17 @@ class Settings(BaseSettings):
     gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
     gemini_model: str = "gemini-flash-lite-latest"
     gemini_fallback_model: str = "gemini-3.5-flash-lite"
-    gemini_timeout_seconds: float = 10.0
-    gemini_fallback_timeout_seconds: float = 8.0
+    gemini_timeout_seconds: float = 2.5
+    gemini_fallback_timeout_seconds: float = 1.0
 
     # Groq LLM (Level 2 Secondary Fallback)
     groq_api_key: str = Field(default="", validation_alias="GROQ_API_KEY")
     groq_model: str = "openai/gpt-oss-120b"
-    groq_timeout_seconds: float = 10.0
+    groq_timeout_seconds: float = 1.0
+
+    # Total budget for the whole LLM fallback chain. Must stay below the
+    # 5000 ms API SLA once retrieval time is added.
+    llm_total_budget_seconds: float = 4.0
 
     # Intent Classifier & Routing
     intent_model_type: str = "svm"

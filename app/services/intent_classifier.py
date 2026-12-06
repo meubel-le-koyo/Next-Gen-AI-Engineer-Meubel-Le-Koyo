@@ -36,13 +36,8 @@ class IntentClassifier:
         self.vectorizer = None
         self.model = None
 
-        # SVM loads the trained audit model.
-        # Logistic Regression uses the main models directory.
-        self.model_dir = (
-            self.MODEL_DIR / "audit"
-            if model_type == "svm"
-            else self.MODEL_DIR
-        )
+        # Both model types use outputs from scripts/train_intent_classifier.py.
+        self.model_dir = self.MODEL_DIR
 
         self._load_or_init()
 

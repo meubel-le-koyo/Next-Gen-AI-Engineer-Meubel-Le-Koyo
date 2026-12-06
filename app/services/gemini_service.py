@@ -24,6 +24,7 @@ class GeminiService:
         self.groq_api_key = settings.groq_api_key
         self.groq_model = settings.groq_model
         self.groq_timeout_seconds = settings.groq_timeout_seconds
+        self._client = None
         self._client_initialized = False
         self._cooldown_until = 0.0
         self._cooldown_seconds = 60.0
@@ -32,8 +33,8 @@ class GeminiService:
         if not self._client_initialized:
             if self.api_key:
                 try:
-                    import google.generativeai as genai
-                    genai.configure(api_key=self.api_key)
+                    from google import genai
+                    self._client = genai.Client(api_key=self.api_key)
                     self._client_initialized = True
                     logger.info("Google Gemini client initialized successfully.")
                 except Exception as e:
@@ -84,9 +85,14 @@ class GeminiService:
         Level 3: Direct grounded FAQ retrieval synthesis (Deterministic & Zero Hallucination).
         """
         now = time.time()
+        deadline = time.monotonic() + settings.llm_total_budget_seconds
+
+        def remaining() -> float:
+            return deadline - time.monotonic()
+
         # Circuit breaker: if Gemini quota exhausted recently, try Groq before falling back to Level 3 FAQ
         if now < self._cooldown_until:
-            if self.groq_api_key:
+            if self.groq_api_key and remaining() > 0:
                 try:
                     groq_resp = self._call_groq(prompt)
                     if groq_resp:
@@ -104,22 +110,25 @@ class GeminiService:
         self._init_client()
 
         # Level 1: Primary Gemini Model
-        if self._client_initialized:
+        if self._client_initialized and remaining() > 0:
             try:
-                import google.generativeai as genai
-                model = genai.GenerativeModel(
-                    model_name=self.model_name,
-                    system_instruction=SYSTEM_PROMPT,
-                    generation_config={
+                try:
+                    from google.genai import types
+                    config = types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.2,
+                        max_output_tokens=512,
+                    )
+                except ImportError:
+                    config = {
+                        "system_instruction": SYSTEM_PROMPT,
                         "temperature": 0.2,
                         "max_output_tokens": 512,
                     }
-                )
-
-                safe_prompt = prompt[:4000]
-                response = model.generate_content(
-                    safe_prompt,
-                    request_options={"timeout": self.timeout_seconds}
+                response = self._client.models.generate_content(
+                    model=self.model_name,
+                    contents=prompt[:4000],
+                    config=config,
                 )
 
                 if response and response.text:
@@ -138,7 +147,7 @@ class GeminiService:
                     )
 
         # Level 2: Secondary Fallback (Groq first, then secondary Gemini if configured)
-        if self.groq_api_key:
+        if self.groq_api_key and remaining() > 0:
             try:
                 groq_resp = self._call_groq(prompt)
                 if groq_resp:
@@ -146,17 +155,25 @@ class GeminiService:
             except Exception as e_groq:
                 logger.warning(f"Groq Fallback ({self.groq_model}) failed: {e_groq}.")
 
-        if self._client_initialized and self.fallback_model_name:
+        if self._client_initialized and self.fallback_model_name and remaining() > 0:
             try:
-                import google.generativeai as genai
-                fallback_model = genai.GenerativeModel(
-                    model_name=self.fallback_model_name,
-                    system_instruction=SYSTEM_PROMPT,
-                    generation_config={"temperature": 0.2, "max_output_tokens": 512}
-                )
-                fallback_response = fallback_model.generate_content(
-                    prompt[:4000],
-                    request_options={"timeout": self.fallback_timeout_seconds}
+                try:
+                    from google.genai import types
+                    config = types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.2,
+                        max_output_tokens=512,
+                    )
+                except ImportError:
+                    config = {
+                        "system_instruction": SYSTEM_PROMPT,
+                        "temperature": 0.2,
+                        "max_output_tokens": 512,
+                    }
+                fallback_response = self._client.models.generate_content(
+                    model=self.fallback_model_name,
+                    contents=prompt[:4000],
+                    config=config,
                 )
                 if fallback_response and fallback_response.text:
                     return fallback_response.text.strip()
