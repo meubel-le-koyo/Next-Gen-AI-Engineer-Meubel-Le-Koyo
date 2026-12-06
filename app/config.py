@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     similarity_top_k: int = 5
     similarity_threshold: float = 0.35
 
+    # Product recommendations
+    neon_database_url: str = Field(default="", validation_alias="NEON_DATABASE_URL")
+    product_query_timeout_seconds: float = Field(default=2.5, validation_alias="PRODUCT_QUERY_TIMEOUT_SECONDS")
+    product_cache_ttl_seconds: int = Field(default=60, validation_alias="PRODUCT_CACHE_TTL_SECONDS")
+    product_recommendation_limit: int = Field(default=3, validation_alias="PRODUCT_RECOMMENDATION_LIMIT")
+
     # Business Contacts
     owner_whatsapp_number: str = "6281234567890"
     owner_name: str = "Pak Nanang Suryadi"

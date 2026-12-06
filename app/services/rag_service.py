@@ -6,6 +6,7 @@ from typing import List, Dict, Any
 
 from app.config import get_settings
 from app.schemas.chat import ChatRequest, ChatResponse, SourceDocument, WhatsAppAction
+from app.services.product_service import product_service
 from app.core.prompts import (
     OUT_OF_SCOPE_RESPONSE,
     GREETING_RESPONSE,
@@ -261,6 +262,7 @@ class RAGService:
         start_time = time.perf_counter()
         query = req.message.strip()
         lower_query = query.lower()
+        products = []
 
         # Step 1: Local Cache Lookup
         cached_result = faq_cache.get(query)
@@ -275,6 +277,7 @@ class RAGService:
                 intent=cached_result["intent"],
                 is_out_of_scope=cached_result["is_out_of_scope"],
                 sources=cached_result["sources"],
+                products=cached_result.get("products", []),
                 whatsapp_action=WhatsAppAction(
                     **cached_result["whatsapp_action"]
                 ),
@@ -415,6 +418,10 @@ class RAGService:
                 latency_ms=latency_ms
             )
 
+        # Product recommendations run only for in-scope product intents.
+        if intent == "tanya_produk":
+            products = product_service.recommend(query)
+
         # Step 3: Detect price questions
         is_price_query = any(
             phrase in lower_query
@@ -553,6 +560,7 @@ class RAGService:
                 "intent": intent,
                 "is_out_of_scope": False,
                 "sources": source_docs,
+                "products": products,
                 "whatsapp_action": whatsapp_action.model_dump()
             }
 
@@ -567,6 +575,7 @@ class RAGService:
                 intent=intent,
                 is_out_of_scope=False,
                 sources=source_docs,
+                products=products,
                 whatsapp_action=whatsapp_action,
                 cached=False,
                 latency_ms=latency_ms
@@ -656,6 +665,7 @@ class RAGService:
             "intent": intent,
             "is_out_of_scope": False,
             "sources": source_docs,
+            "products": products,
             "whatsapp_action": whatsapp_action.model_dump()
         })
 
@@ -664,6 +674,7 @@ class RAGService:
             intent=intent,
             is_out_of_scope=False,
             sources=source_docs,
+            products=products,
             whatsapp_action=whatsapp_action,
             cached=False,
             latency_ms=latency_ms
