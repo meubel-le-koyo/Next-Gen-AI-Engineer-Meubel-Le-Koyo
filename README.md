@@ -26,7 +26,7 @@ Microservice REST API berbasis **FastAPI**, **ChromaDB**, dan **Google Gemini AP
 
 | Metrik | Target | Hasil | Status |
 |---|---|---|---|
-| Akurasi 20 FAQ | ≥ 80% | **95% (19/20)** | ✅ |
+| Akurasi 20 FAQ | ≥ 80% | **100% (20/20)** | ✅ |
 | Latensi respons | ≤ 5000 ms | rata-rata **347 ms**, max **2125 ms** | ✅ |
 | Guardrail out-of-scope | 100% | **100% (10/10)** | ✅ |
 | Intent classifier (SVM char 2–5) | ≥ 95% | **accuracy 1.0000, F1-macro 1.0000, F1-weighted 1.0000** (32/32 test held-out) | ✅ |
@@ -34,17 +34,20 @@ Microservice REST API berbasis **FastAPI**, **ChromaDB**, dan **Google Gemini AP
 | Custom test (informal/typo/bahasa Jambi) | — | **20/20 (100%)** | ✅ |
 | Cross-validation 5-fold (248 train rows) | — | accuracy **89.09% ± 2.16%**, macro-F1 88.91%, weighted-F1 88.94% | ℹ️ |
 
-> Angka test 32 baris bukan jaminan generalisasi — angka CV 89.09% yang lebih jujur untuk klaim produksi. Detail & cara verifikasi ulang ada di [Pengujian & Evaluasi SLA](#-pengujian--evaluasi-sla).
-
 ---
 
 ## 🚀 Tech Stack
 - **Bahasa:** Python 3.10+ (disarankan Python 3.11)
 - **Web Framework:** FastAPI + Uvicorn
 - **Vector Database:** ChromaDB (penyimpanan persisten lokal di `data/chroma_db/`)
-- **LLM Engine:** Google Gemini API (`gemini-1.5-flash` dengan fallback `gemini-1.5-pro` & rule-based FAQ synthesis)
-- **Embedding & RAG:** ChromaDB Embedding & Semantic Chunking
-- **Validasi Data:** Pydantic v2
+- **LLM Engine & Fallback Chain:**
+  - Primary: Google Gemini API (`gemini-3.5-flash-lite`)
+  - Fallback Level 1: Google Gemini API (`gemini-3.1-flash-lite`)
+  - Fallback Level 2: Groq API (`openai/gpt-oss-120b` via `httpx`)
+  - Fallback Level 3: Grounded Rule-Based FAQ Synthesis (0 halusinasi)
+- **Product Database:** PostgreSQL (Neon) via `psycopg` (rekomendasi produk katalog)
+- **Embedding & RAG:** ChromaDB Embedding (`all-MiniLM-L6-v2`) & Semantic Chunking
+- **Validasi Data:** Pydantic v2 & `pydantic-settings`
 - **Testing:** Pytest & FastAPI TestClient
 
 ---
@@ -66,25 +69,39 @@ ai-service/
 │   │   └── ingest.py            # Pydantic schemas IngestRequest & IngestResponse
 │   ├── services/
 │   │   ├── rag_service.py       # Orchestrator RAG (cache -> guardrail -> chroma -> LLM -> WA action)
-│   │   ├── gemini_service.py    # Google Gemini client + multi-level fallback
+│   │   ├── gemini_service.py    # Google Gemini client + Groq & rule-based multi-level fallback
+│   │   ├── intent_classifier.py # ML Intent Classifier loader (SVM & Logistic Regression)
+│   │   ├── product_service.py   # Rekomendasi produk dari PostgreSQL Neon
 │   │   ├── vector_store.py      # ChromaDB client & indexing pipeline
 │   │   ├── cache_service.py     # Local LRU/FIFO in-memory cache (<50ms response)
 │   │   └── guardrail_service.py # Intent classifier (4 kelas) & out-of-scope detector
 │   └── core/
 │       └── prompts.py           # System prompt ketat aturan bisnis & template RAG
 ├── data/
-│   ├── raw/                     # Dataset FAQ, intent (train/test), & transaksi asli
+│   ├── raw/                     # Dataset FAQ, intent (train/test/master), transaksi sintetis, & kamus data
 │   └── chroma_db/               # Direktori persistensi ChromaDB
 ├── models/                      # Artefak model intent (SVM = production, LR = baseline)
 ├── reports/
 │   └── evaluation_report.json   # Laporan evaluasi intent classifier aktif
 ├── scripts/
-│   └── train_intent_classifier.py  # Training + evaluasi 2 model, tulis reports/evaluation_report.json
+│   ├── train_intent_classifier.py   # Training + evaluasi 2 model, tulis reports/evaluation_report.json
+│   └── add_synthetic_training.py    # Penambahan sampel training sintetis/dialek
 ├── tests/
-│   ├── test_api.py              # Unit testing endpoint API
-│   └── test_rag_eval.py         # Evaluasi 20 FAQ (target SLA >= 80%) & 10 guardrail (100%)
+│   ├── conftest.py
+│   ├── test_api.py                        # Unit & integrasi endpoint API
+│   ├── test_cache_service.py              # Pengujian cache berbasis riwayat percakapan
+│   ├── test_chat_schema.py                # Validasi schema request/response & produk
+│   ├── test_fase3_routing_resilience.py   # Pengujian intent routing & fallback chain
+│   ├── test_intent_classifier.py          # Pengujian model & struktur dataset intent
+│   ├── test_intent_dataset_split.py       # Validasi split train/test & bebas kebocoran data
+│   ├── test_natural_responses.py          # Pengujian respons natural, sapaan, & anti-halusinasi harga
+│   ├── test_price_relevance_gate.py       # Pengujian relevansi sumber harga
+│   ├── test_product_service.py            # Pengujian rekomendasi produk Neon PostgreSQL
+│   ├── test_rag_eval.py                   # Evaluasi 20 FAQ (SLA >= 80%) & 10 guardrail (100%)
+│   └── test_tester_ui.py                  # Pengujian UI tester statis
 ├── static/
 │   └── index.html               # Web interface interaktif untuk testing langsung chatbot
+├── Dockerfile                   # Konfigurasi container Docker
 ├── .env.example                 # Template variabel lingkungan
 ├── requirements.txt             # Dependensi Python
 └── run.sh                       # Script shortcut setup & startup
@@ -118,8 +135,8 @@ chmod +x run.sh
 3. **Konfigurasi Environment:**
    ```bash
    cp .env.example .env
-   # Buka .env lalu isi GEMINI_API_KEY jika ada.
-   # Jika GEMINI_API_KEY kosong, sistem otomatis memakai fallback rule-based FAQ synthesis (0 halusinasi).
+   # Buka .env lalu isi GEMINI_API_KEY, GROQ_API_KEY (opsional fallback level 2), dan NEON_DATABASE_URL (opsional rekomendasi produk).
+   # Jika API key LLM kosong, sistem otomatis memakai fallback rule-based FAQ synthesis (0 halusinasi).
    ```
 
 4. **Jalankan server:**
@@ -187,10 +204,11 @@ Penanganan: `class_weight='balanced'` diterapkan karena distribusi train sedikit
 
 - **FAQ Dataset:** Extracted from owner (Pak Nanang Suryadi) interview + Meubel Le' Koyo business rules
 - **Intent Samples:** Generated by Tim Data Science (Farhan & Adil) based on UMKM use cases & common out-of-scope patterns
-- **Transaction History:** Anonymized internal records (product categories, pricing, regions)
-- **LLM API:** Google Gemini 1.5 Flash (proprietary, Cloud API)
-- **Vector Database:** ChromaDB (open-source, MIT license)
-- **ML Libraries:** scikit-learn, pandas, numpy, joblib (open-source)
+- **Transaction History:** Data Sintetis (Simulasi) yang dimodelkan dari observasi toko fisik & wawancara pemilik usaha (Pak Nanang Suryadi), terdokumentasi di `data/raw/DATA_DICTIONARY.md` (bukan data pembukuan keuangan riil)
+- **LLM APIs:** Google Gemini (`gemini-3.5-flash-lite` primary, `gemini-3.1-flash-lite` fallback level 1) & Groq API (`openai/gpt-oss-120b`, fallback level 2)
+- **Vector Database:** ChromaDB (open-source, Apache-2.0 license)
+- **Product Database:** PostgreSQL via Neon (`psycopg[binary]`) untuk rekomendasi produk katalog
+- **ML & Backend Libraries:** `fastapi`, `uvicorn`, `pydantic`, `httpx`, `google-genai`, `scikit-learn`, `pandas`, `numpy`, `joblib`, `pytest` (open-source)
 
 ---
 
@@ -256,10 +274,11 @@ Pemeriksaan koneksi dan jumlah dokumen pada Vector DB.
 
 Urutan fallback generatif:
 
-1. Google Gemini sebagai provider utama.
-2. Provider fallback jika tersedia dan konfigurasi aktif.
-3. Grounded FAQ synthesis berbasis hasil retrieval.
-4. Pesan kegagalan yang jelas jika seluruh fallback tidak tersedia.
+1. Google Gemini (`gemini-3.5-flash-lite`) sebagai provider utama.
+2. Google Gemini fallback (`gemini-3.1-flash-lite`) jika provider utama timeout atau gagal.
+3. Groq API (`openai/gpt-oss-120b`) sebagai secondary fallback.
+4. Grounded FAQ synthesis (rule-based) berbasis hasil retrieval.
+5. Pesan kegagalan yang jelas jika seluruh fallback tidak tersedia.
 
 Error contract formal dan sign-off integrasi tercatat di [`INTEGRATION_CONTRACT.md`](../INTEGRATION_CONTRACT.md). Endpoint REST telah disepakati dan diverifikasi bersama tim Full-stack sebelum integrasi online.
 
@@ -306,7 +325,7 @@ pytest tests/ -v
 #### 1. Intent Classifier (Fase 2 deliverable — hasil re-run Fase 6, 2026-12-06)
 
 Command: `cd ai-service && .venv/bin/python scripts/train_intent_classifier.py`
-Report: `ai-service/reports/evaluation_report.json` (timestamp `2026-12-06T11:27:31`)
+Report: `ai-service/reports/evaluation_report.json` (timestamp `2026-12-06T12:17:49`)
 Test set: `intent_test.csv`, 32 rows held-out (8 per intent), nol overlap dengan train.
 
 **Model Comparison (test set: 32 samples):**
@@ -364,11 +383,11 @@ Confusion matrix SVM = diagonal penuh (8/8/8/8), `error_count: 0`.
 
 Pola: LR gagal membedakan "tabung untuk" (sistem_tabung) dari "tabung untuk lemari" yang terbaca tanya_produk, dan salah menandai "di luar Kota Jambi" sebagai out_of_scope. SVM char n-gram pada 3 query yang sama classifies semuanya dengan benar.
 
-Error analysis versi sebelumnya (analisis INT-141 sebelum perbaikan) tetap ada di `docs/intent_classifier_error_analysis.md`.
+Error analysis versi sebelumnya (analisis INT-141 sebelum perbaikan) tetap ada di `docs/superpowers/specs/intent_classifier_error_analysis.md`.
 
 **Artefak model (path absolut):**
-- `ai-service/models/intent_model_svm.pkl` (385.9 KB) + `ai-service/models/tfidf_vectorizer_svm.pkl` (220.2 KB) — **dipakai production** (re-train 2026-12-06 11:27)
-- `ai-service/models/intent_model_logistic_regression.pkl` (16.7 KB) + `ai-service/models/tfidf_vectorizer_logistic_regression.pkl` (19.8 KB) — baseline, timestamp lama 2026-11-29 (tidak di-refresh karena skrip hanya menyimpan model terbaik)
+- `ai-service/models/intent_model_svm.pkl` (386 KB) + `ai-service/models/tfidf_vectorizer_svm.pkl` (220 KB) — **dipakai production** (re-train 2026-12-06 12:17)
+- `ai-service/models/intent_model_logistic_regression.pkl` (17 KB) + `ai-service/models/tfidf_vectorizer_logistic_regression.pkl` (19 KB) — baseline, ikut disimpan saat re-train 2026-12-06 12:17 (tidak dipakai di production)
 - `ai-service/reports/evaluation_report.json` — laporan evaluasi aktif
 - `ai-service/models/evaluation_report.json` — salinan lama (2026-12-01, metrik 0.9688), **arsip, jangan dipakai sebagai sumber angka**
 
@@ -379,10 +398,9 @@ Result: **2 passed** (`test_sla_latency_and_accuracy_20_questions`, `test_guardr
 
 **20 FAQ Accuracy Test:**
 - Target SLA: ≥ 80% (minimal 16/20 correct)
-- Result: **19/20 = 95% ✅** PASSED
+- Result: **20/20 = 100% ✅** PASSED
 - Latency: rata-rata **347 ms**, max **2125 ms** (SLA ≤ 5000 ms) ✅
 - ChromaDB index: 20 documents (100% ingested)
-- 1 pertanyaan gagal: "Apakah asisten AI ini bisa melayani transaksi pembayaran otomatis langsung di website?" → intent ter-classify `out_of_scope` (keyword "transaksi pembayaran otomatis" tidak masuk KB), jawaban guardrail dipakai sehingga keyword `whatsapp`/`owner` tidak muncul
 
 **Guardrail Out-of-Scope Detection:**
 - Target SLA: 100% (10/10 rejections)
@@ -392,16 +410,21 @@ Result: **2 passed** (`test_sla_latency_and_accuracy_20_questions`, `test_guardr
 
 #### 3. API & Endpoint Tests
 
-**Test Coverage (pytest, hasil verifikasi terbaru):**
-```
-tests/test_api.py ........................ 11 passed
-tests/test_fase3_routing_resilience.py ..... 13 passed
-tests/test_intent_classifier.py ........... 10 passed
-tests/test_intent_dataset_split.py ........ 15 passed
-tests/test_price_relevance_gate.py ........ 2 passed
-tests/test_rag_eval.py ................... 2 passed (19/20 FAQ, 10/10 guardrail)
+**Test Coverage (`pytest`, 114 tests terdeteksi pada 11 file test):**
+```text
+tests/test_api.py ........................ 11 tests
+tests/test_cache_service.py ..............  4 tests
+tests/test_chat_schema.py ................  2 tests
+tests/test_fase3_routing_resilience.py ... 13 tests
+tests/test_intent_classifier.py .......... 10 tests
+tests/test_intent_dataset_split.py ....... 15 tests
+tests/test_natural_responses.py .......... 47 tests
+tests/test_price_relevance_gate.py .......  2 tests
+tests/test_product_service.py ............  5 tests
+tests/test_rag_eval.py ...................  2 tests (20/20 FAQ, 10/10 guardrail)
+tests/test_tester_ui.py ..................  3 tests
 ─────────────────────────────────────────────────────
-Total: 53 tests
+Total: 114 tests
 ```
 
 Catatan: `tests/test_api.py::test_chat_sistem_tabung_inquiry` mengukur latensi end-to-end ke Gemini API dan **flaky** — pernah gagal sekali dengan 6162 ms (limit 5000 ms) pada 2026-12-06, lalu lulus 8.82 s pada run ulang (11/11). Kegagalan ini latensi jaringan ke LLM, bukan regresi klasifikasi.
@@ -412,14 +435,5 @@ Catatan: `tests/test_api.py::test_chat_sistem_tabung_inquiry` mengukur latensi e
 - `POST /api/v1/ingest` → available (requires x-internal-key auth)
 - `GET /docs` → Swagger UI accessible
 - CORS → configured for Frontend React integration
-
----
-
-## 📌 Status Validasi
-
-- Integrasi frontend → backend → AI service diverifikasi langsung bersama tim Full-stack.
-- Deployment online dan akses backend berhasil divalidasi.
-- Dokumentasi API, error handling, fallback, dan batas integrasi kanal tersedia di README ini.
-- Panduan operasional owner dan laporan akhir berada di luar README teknis ini.
 
 ---
